@@ -1,147 +1,237 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTML Tutorial - W3Schools Clone</title>
+    <title>W3Schools Clone - Home</title>
     <style>
-        /* 1. Basic Reset & Fonts */
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #fff; color: #333; overflow-x: hidden; }
-
-        /* 2. Top Navigation (The black/white bar) */
-        header { background-color: white; height: 50px; display: flex; align-items: center; padding: 0 15px; border-bottom: 1px solid #ddd; position: sticky; top: 0; z-index: 1000; }
-        .logo { height: 40px; margin-right: 20px; }
-        .nav-links { display: flex; list-style: none; gap: 15px; font-size: 15px; color: #333; }
-        .nav-links li { cursor: pointer; padding: 5px 10px; }
-        .nav-links li:hover { background-color: #f0f0f0; }
-
-        /* 3. Sub Navigation (The dark bar with languages) */
-        .sub-nav { background-color: #282828; height: 45px; display: flex; align-items: center; padding: 0 15px; position: sticky; top: 50px; z-index: 999; }
-        .sub-nav a { color: white; text-decoration: none; padding: 10px 15px; font-size: 14px; font-weight: bold; }
-        .sub-nav a:hover { background-color: #4CAF50; }
-        .sub-nav .active { background-color: #04AA6D; }
-
-        /* 4. Main Layout (Sidebar + Content) */
-        .main-wrapper { display: flex; height: calc(100vh - 95px); }
-
-        /* Sidebar */
-        .sidebar { width: 200px; background-color: #f1f1f1; overflow-y: auto; border-right: 1px solid #ddd; }
-        .sidebar h3 { padding: 15px; font-size: 18px; color: #333; }
-        .sidebar ul { list-style: none; }
-        .sidebar li { padding: 8px 15px; cursor: pointer; font-size: 14px; border-bottom: 1px solid #e0e0e0; }
-        .sidebar li:hover { background-color: #ddd; }
-        .sidebar li.active { background-color: white; color: black; font-weight: bold; border-left: 4px solid #04AA6D; }
-
-        /* Content Area */
-        .content { flex-grow: 1; padding: 30px; overflow-y: auto; }
-        .content h1 { font-size: 36px; margin-bottom: 20px; }
-        .content p { line-height: 1.6; margin-bottom: 15px; }
-
-        /* 5. THE CHEAT ZONE (The secret part) */
-        .cheat-section { margin-top: 100px; padding: 20px; background-color: #f9f9f9; border: 2px dashed #ccc; border-radius: 10px; }
-        .cheat-section h2 { font-size: 18px; margin-bottom: 15px; color: #666; }
-        .cheat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-        .cheat-item { 
-            background: white; border: 1px solid #ddd; padding: 10px; text-align: center; 
-            cursor: pointer; font-size: 13px; color: #04AA6D; transition: 0.3s; 
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f1f1f1;
         }
-        .cheat-item:hover { background: #e8f5e9; transform: translateY(-2px); }
 
-        /* Editor Box (The one you use to test) */
-        .editor-container { margin-top: 30px; border: 1px solid #ccc; }
-        #htmlCode { width: 100%; height: 150px; font-family: monospace; padding: 10px; background: #fdfdfd; }
-        .run-btn { background-color: #04AA6D; color: white; border: none; padding: 10px 20px; cursor: pointer; font-size: 16px; margin-top: 5px; }
-        #resultFrame { width: 100%; height: 200px; border: 1px solid #ddd; margin-top: 10px; background: white; }
+        .topnav {
+            background-color: white;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 5px 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
 
+        .topnav a {
+            color: black;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        .topnav a:hover {
+            background-color: #ddd;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #04AA6D;
+            margin-right: 20px;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .grid-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        #cheat-editor-container {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 60px);
+            background: white;
+            z-index: 999;
+            flex-direction: column;
+        }
+
+        .editor-header {
+            background: #f1f1f1;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .editor-body {
+            display: flex;
+            flex: 1;
+        }
+
+        textarea {
+            width: 50%;
+            height: 100%;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            border: none;
+            outline: none;
+            resize: none;
+            background-color: #fafafa;
+        }
+
+        iframe {
+            width: 50%;
+            height: 100%;
+            border: none;
+            background-color: white;
+        }
+
+        .btn-run {
+            background-color: #04AA6D;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .btn-close {
+            background-color: #f44336;
+            color: white;
+            padding: 5px 15px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
 
-<header>
-    <img src="https://www.w3schools.com/images/w3schools_logo.png" alt="Logo" class="logo">
-    <ul class="nav-links">
-        <li>Menu</li>
-        <li>Tutorials ▾</li>
-        <li>Exercises</li>
-        <li>Certificates</li>
-    </ul>
-    <div style="margin-left: auto; display: flex; align-items: center; gap: 10px;">
-        <input type="text" placeholder="Search.." style="padding: 5px; border-radius: 15px; border: 1px solid #ccc;">
+    <div class="topnav">
+        <a href="#" class="logo">W3Schools</a>
+        <a href="#">Tutorials</a>
+        <a href="#">Exercises</a>
+        <a href="#">Certificates</a>
+        <a href="#">Code Editor</a>
     </div>
-</header>
 
-<div class="sub-nav">
-    <a href="#" class="active">HTML</a>
-    <a href="#">CSS</a>
-    <a href="#">JAVASCRIPT</a>
-    <a href="#">SQL</a>
-    <a href="#">PYTHON</a>
-    <a href="#">JAVA</a>
-</div>
+    <div class="container">
+        <h1 style="text-align: center; font-size: 36px;">Learn to Code</h1>
+        <p style="text-align: center; color: #666; margin-bottom: 40px;">With W3Schools, you can learn to code for free using interactive tutorials.</p>
 
-<div class="main-wrapper">
-    <aside class="sidebar">
-        <h3>HTML Tutorial</h3>
-        <ul>
-            <li class="active">HTML HOME</li>
-            <li>HTML Introduction</li>
-            <li>HTML Editors</li>
-            <li>HTML Basic</li>
-            <li>HTML Elements</li>
-            <li>HTML Attributes</li>
-            <li>HTML Headings</li>
-            <li>HTML Paragraphs</li>
-        </ul>
-    </aside>
+        <div class="grid-wrapper">
+            <div class="card" onclick="openCheat('html')">
+                <h2>HTML</h2>
+                <p>The Language for Web Pages</p>
+            </div>
 
-    <main class="content">
-        <h1>HTML Tutorial</h1>
-        <p>HTML stands for Hyper Text Markup Language. The markup language for creating Web Pages.</p>
-        <p>HTML is the standard markup language for Web pages. It describes the structure of a Web page.</p>
-        
-        <!-- Editor Section -->
-        <div class="editor-container">
-            <textarea id="htmlCode" placeholder="Write your code here..."></textarea>
-            <button class="run-btn" onclick="runCode()">Run & Test</button>
-            <iframe id="resultFrame"></iframe>
-        </div>
+            <div class="card" onclick="openCheat('css')">
+                <h2>CSS</h2>
+                <p>The Language for Styling Web Pages</p>
+            </div>
 
-        <!-- SECRET CHEAT ZONE -->
-        <div class="cheat-section">
-            <h2>Quick Solutions (Cheats)</h2>
-            <div class="cheat-grid">
-                <div class="cheat-item" onclick="setCheat('<h1>Hello World</h1>')">Heading 1</div>
-                <div class="cheat-item" onclick="setCheat('<p style=\'color:red\'>Red Text</p>')">Red Paragraph</div>
-                <div class="cheat-item" onclick="setCheat('<button>Click Me</button>')">Button</div>
-                <div class="cheat-item" onclick="setCheat('<img src=\'https://via.placeholder.com/100\'>')">Image</div>
-                <div class="cheat-item" onclick="setCheat('<ul><li>Item 1</li></ul>')">List Item</div>
+            <div class="card" onclick="openCheat('js')">
+                <h2>JavaScript</h2>
+                <p>The Programming Language for the Web</p>
+            </div>
+
+            <div class="card" onclick="openCheat('sql')">
+                <h2>SQL</h2>
+                <p>Structured Query Language</p>
             </div>
         </div>
-    </main>
-</div>
+    </div>
 
-<script>
-    function runCode() {
-        const code = document.getElementById('htmlCode').value;
-        const frame = document.getElementById('resultFrame');
-        frame.contentDocument.open();
-        frame.contentDocument.write(code);
-        frame.contentDocument.close();
-    }
+    <div id="cheat-editor-container">
+        <div class="editor-header">
+            <span id="editor-title" style="font-weight: bold; font-size: 18px;">Editor</span>
+            <div>
+                <button class="btn-run" onclick="runCode()">Run</button>
+                <button class="btn-close" onclick="closeEditor()">Close</button>
+            </div>
+        </div>
+        <div class="editor-body">
+            <textarea id="code-input" spellcheck="false"></textarea>
+            <iframe id="result-frame"></iframe>
+        </div>
+    </div>
 
-    function setCheat(code) {
-        document.getElementById('htmlCode').value = code;
-        runCode();
-    }
+    <script>
+        const cheatData = {
+            'html': '<html>\n<body>\n\n<h1>Hello World!</h1>\n<p>This is your HTML code.</p>\n\n</body>\n</html>',
+            'css': 'body {\n  background-color: lightblue;\n}\nh1 {\n  color: red;\n}',
+            'js': 'console.log("Hello from JS!");\nalert("You cheated successfully!");',
+            'sql': '-- SQL Code\nSELECT * FROM Students WHERE Grade = "A";'
+        };
 
-    // Initialize with a sample
-    window.onload = () => {
-        document.getElementById('htmlCode').value = "<h1>Start Coding!</h1>";
-        runCode();
-    };
-</script>
+        function openCheat(type) {
+            const container = document.getElementById('cheat-editor-container');
+            const codeInput = document.getElementById('code-input');
+            const title = document.getElementById('editor-title');
+            
+            container.style.display = 'flex';
+            title.innerText = type.toUpperCase() + " Editor";
+            codeInput.value = cheatData[type];
+            runCode(); 
+        }
+
+        function closeEditor() {
+            document.getElementById('cheat-editor-container').style.display = 'none';
+        }
+
+        function runCode() {
+            const code = document.getElementById('code-input').value;
+            const iframe = document.getElementById('result-frame');
+            const doc = iframe.contentDocument || iframe.contentWindow.document;
+            
+            doc.open();
+            doc.write(code);
+            doc.close();
+        }
+    </script>
 
 </body>
 </html>

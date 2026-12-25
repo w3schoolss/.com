@@ -1,185 +1,146 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTML Elements - W3Schools</title>
+    <title>HTML Tutorial - W3Schools Clone</title>
     <style>
-        /* Reset & Base Styles */
+        /* 1. Basic Reset & Fonts */
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: "Segoe UI", Arial, sans-serif; background-color: #ffffff; color: #222; line-height: 1.6; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #fff; color: #333; overflow-x: hidden; }
 
-        /* Top Navigation Bar */
-        .topnav { position: fixed; top: 0; width: 100%; height: 50px; background-color: #fff; display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid #ddd; z-index: 1000; justify-content: space-between; }
-        .topnav .logo { font-size: 24px; font-weight: bold; color: #04AA6D; text-decoration: none; display: flex; align-items: center; }
-        .nav-menu a { text-decoration: none; color: black; margin-left: 20px; font-size: 15px; }
-        .nav-menu a:hover { color: #04AA6D; }
+        /* 2. Top Navigation (The black/white bar) */
+        header { background-color: white; height: 50px; display: flex; align-items: center; padding: 0 15px; border-bottom: 1px solid #ddd; position: sticky; top: 0; z-index: 1000; }
+        .logo { height: 40px; margin-right: 20px; }
+        .nav-links { display: flex; list-style: none; gap: 15px; font-size: 15px; color: #333; }
+        .nav-links li { cursor: pointer; padding: 5px 10px; }
+        .nav-links li:hover { background-color: #f0f0f0; }
 
-        /* Main Layout Container */
-        .main-wrapper { display: flex; margin-top: 50px; height: calc(100vh - 50px); }
+        /* 3. Sub Navigation (The dark bar with languages) */
+        .sub-nav { background-color: #282828; height: 45px; display: flex; align-items: center; padding: 0 15px; position: sticky; top: 50px; z-index: 999; }
+        .sub-nav a { color: white; text-decoration: none; padding: 10px 15px; font-size: 14px; font-weight: bold; }
+        .sub-nav a:hover { background-color: #4CAF50; }
+        .sub-nav .active { background-color: #04AA6D; }
 
-        /* Sidebar (Left Menu) */
-        .sidebar { width: 200px; background-color: #F1F1F1; overflow-y: auto; border-right: 1px solid #ddd; flex-shrink: 0; }
-        .sidebar h3 { font-size: 18px; padding: 15px 15px 5px 15px; margin: 0; color: #333; }
-        .sidebar a { display: block; padding: 8px 16px; text-decoration: none; color: black; font-size: 14px; border-bottom: 1px solid #e5e5e5; }
-        .sidebar a:hover { background-color: #ddd; }
-        .sidebar a.active { background-color: #04AA6D; color: white; }
+        /* 4. Main Layout (Sidebar + Content) */
+        .main-wrapper { display: flex; height: calc(100vh - 95px); }
 
-        /* Content Area (The Tutorial Page) */
-        .content { flex: 1; overflow-y: auto; padding: 20px 40px; position: relative; }
-        h1 { font-size: 36px; margin-bottom: 10px; }
-        .subtitle { font-size: 18px; color: #555; margin-bottom: 20px; }
-        p { margin-bottom: 15px; font-size: 17px; }
+        /* Sidebar */
+        .sidebar { width: 200px; background-color: #f1f1f1; overflow-y: auto; border-right: 1px solid #ddd; }
+        .sidebar h3 { padding: 15px; font-size: 18px; color: #333; }
+        .sidebar ul { list-style: none; }
+        .sidebar li { padding: 8px 15px; cursor: pointer; font-size: 14px; border-bottom: 1px solid #e0e0e0; }
+        .sidebar li:hover { background-color: #ddd; }
+        .sidebar li.active { background-color: white; color: black; font-weight: bold; border-left: 4px solid #04AA6D; }
 
-        /* Example Box (The "Try it Yourself" section) */
-        .example-box { border: 1px solid #ddd; background-color: #f1f1f1; padding: 20px; margin: 20px 0; position: relative; }
-        .example-box h3 { margin-top: 0; font-size: 20px; margin-bottom: 15px; }
-        pre { background-color: white; padding: 10px; border: 1px solid #ddd; overflow-x: auto; font-family: "Consolas", monospace; font-size: 15px; position: relative; }
-        .btn-try { display: inline-block; background-color: #04AA6D; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 15px; cursor: pointer; border: none; font-size: 16px; }
-        .btn-try:hover { background-color: #059860; }
+        /* Content Area */
+        .content { flex-grow: 1; padding: 30px; overflow-y: auto; }
+        .content h1 { font-size: 36px; margin-bottom: 20px; }
+        .content p { line-height: 1.6; margin-bottom: 15px; }
 
-        /* Cheat Zone (The Secret Part) */
-        .cheat-zone { margin-top: 100px; padding: 20px; border: 2px dashed #04AA6D; background-color: #f9f9f9; }
-        .cheat-title { font-size: 18px; color: #333; margin-bottom: 15px; font-weight: bold; }
-        .cheat-item { background: white; border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
-        .cheat-item:hover { border-color: #04AA6D; background: #f0fff4; }
-        .cheat-item .code-preview { color: #888; font-family: monospace; }
+        /* 5. THE CHEAT ZONE (The secret part) */
+        .cheat-section { margin-top: 100px; padding: 20px; background-color: #f9f9f9; border: 2px dashed #ccc; border-radius: 10px; }
+        .cheat-section h2 { font-size: 18px; margin-bottom: 15px; color: #666; }
+        .cheat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+        .cheat-item { 
+            background: white; border: 1px solid #ddd; padding: 10px; text-align: center; 
+            cursor: pointer; font-size: 13px; color: #04AA6D; transition: 0.3s; 
+        }
+        .cheat-item:hover { background: #e8f5e9; transform: translateY(-2px); }
 
-        /* The Hidden Editor (Appears when you click "Try it Yourself") */
-        #editor-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 2000; display: none; flex-direction: column; }
-        .editor-header { background: #f1f1f1; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; }
-        .editor-main { display: flex; flex: 1; overflow: hidden; }
-        .code-area, .result-area { width: 50%; height: 100%; display: flex; flex-direction: column; }
-        textarea { width: 100%; flex: 1; border: none; padding: 10px; font-family: monospace; font-size: 15px; outline: none; resize: none; }
-        iframe { width: 100%; flex: 1; border: none; background: white; }
-        .close-btn { cursor: pointer; font-weight: bold; color: #333; padding: 5px 15px; border: 1px solid #ccc; border-radius: 4px; }
+        /* Editor Box (The one you use to test) */
+        .editor-container { margin-top: 30px; border: 1px solid #ccc; }
+        #htmlCode { width: 100%; height: 150px; font-family: monospace; padding: 10px; background: #fdfdfd; }
+        .run-btn { background-color: #04AA6D; color: white; border: none; padding: 10px 20px; cursor: pointer; font-size: 16px; margin-top: 5px; }
+        #resultFrame { width: 100%; height: 200px; border: 1px solid #ddd; margin-top: 10px; background: white; }
 
     </style>
 </head>
 <body>
 
-<div class="topnav">
-    <a href="#" class="logo">W3Schools</a>
-    <div class="nav-menu">
-        <a href="#">Tutorials ▾</a>
-        <a href="#">Exercises</a>
-        <a href="#">Certificates</a>
+<header>
+    <img src="https://www.w3schools.com/images/w3schools_logo.png" alt="Logo" class="logo">
+    <ul class="nav-links">
+        <li>Menu</li>
+        <li>Tutorials ▾</li>
+        <li>Exercises</li>
+        <li>Certificates</li>
+    </ul>
+    <div style="margin-left: auto; display: flex; align-items: center; gap: 10px;">
+        <input type="text" placeholder="Search.." style="padding: 5px; border-radius: 15px; border: 1px solid #ccc;">
     </div>
+</header>
+
+<div class="sub-nav">
+    <a href="#" class="active">HTML</a>
+    <a href="#">CSS</a>
+    <a href="#">JAVASCRIPT</a>
+    <a href="#">SQL</a>
+    <a href="#">PYTHON</a>
+    <a href="#">JAVA</a>
 </div>
 
 <div class="main-wrapper">
-    <!-- Sidebar -->
-    <div class="sidebar">
+    <aside class="sidebar">
         <h3>HTML Tutorial</h3>
-        <a href="#">HTML Home</a>
-        <a href="#">HTML Introduction</a>
-        <a href="#">HTML Editors</a>
-        <a href="#" class="active">HTML Elements</a>
-        <a href="#">HTML Attributes</a>
-        <a href="#">HTML Styles</a>
-        <a href="#">HTML Headings</a>
-        <a href="#">HTML Paragraphs</a>
-        <a href="#">HTML Comments</a>
-    </div>
+        <ul>
+            <li class="active">HTML HOME</li>
+            <li>HTML Introduction</li>
+            <li>HTML Editors</li>
+            <li>HTML Basic</li>
+            <li>HTML Elements</li>
+            <li>HTML Attributes</li>
+            <li>HTML Headings</li>
+            <li>HTML Paragraphs</li>
+        </ul>
+    </aside>
 
-    <!-- Content -->
-    <div class="content">
-        <h1>HTML Elements</h1>
-        <p class="subtitle">Elements are the building blocks of HTML.</p>
+    <main class="content">
+        <h1>HTML Tutorial</h1>
+        <p>HTML stands for Hyper Text Markup Language. The markup language for creating Web Pages.</p>
+        <p>HTML is the standard markup language for Web pages. It describes the structure of a Web page.</p>
         
-        <p>An HTML element is defined by a start tag, some content, and an end tag:</p>
-        <pre><code>&lt;tagname&gt; This is the content ... &lt;/tagname&gt;</code></pre>
-
-        <h3>Example:</h3>
-        <div class="example-box">
-            <pre id="code-to-copy"><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;body&gt;
-
-&lt;h1&gt;This is a Heading&lt;/h1&gt;
-&lt;p&gt;This is a paragraph.&lt;/p&gt;
-
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-            <button class="btn-try" onclick="openEditor()">Try it Yourself »</button>
+        <!-- Editor Section -->
+        <div class="editor-container">
+            <textarea id="htmlCode" placeholder="Write your code here..."></textarea>
+            <button class="run-btn" onclick="runCode()">Run & Test</button>
+            <iframe id="resultFrame"></iframe>
         </div>
 
-        <!-- Fake Content to make the page long -->
-        <div style="height: 300px;"></div> 
-        <p>HTML elements can contain other elements. This is called nesting. For example, a paragraph element can contain an anchor (link) element.</p>
-        <pre><code>&lt;p&gt;This is a &lt;a href="https://www.w3schools.com"&gt;link&lt;/a&gt; inside a paragraph.&lt;/p&gt;</code></pre>
-        
-        <div style="height: 400px;"></div>
-
-        <!-- THE CHEAT ZONE (Hidden at the bottom) -->
-        <div class="cheat-zone">
-            <div class="cheat-title">Quick Solutions (Cheat Mode)</div>
-            
-            <div class="cheat-item" onclick="setCheat('<!DOCTYPE html><html><body><h1>Solved!</h1><p>This is your answer.</p></body></html>')">
-                <span>Solution 1: Standard Text</span>
-                <span class="code-preview">&lt;h1&gt;...&lt;/h1&gt;</span>
+        <!-- SECRET CHEAT ZONE -->
+        <div class="cheat-section">
+            <h2>Quick Solutions (Cheats)</h2>
+            <div class="cheat-grid">
+                <div class="cheat-item" onclick="setCheat('<h1>Hello World</h1>')">Heading 1</div>
+                <div class="cheat-item" onclick="setCheat('<p style=\'color:red\'>Red Text</p>')">Red Paragraph</div>
+                <div class="cheat-item" onclick="setCheat('<button>Click Me</button>')">Button</div>
+                <div class="cheat-item" onclick="setCheat('<img src=\'https://via.placeholder.com/100\'>')">Image</div>
+                <div class="cheat-item" onclick="setCheat('<ul><li>Item 1</li></ul>')">List Item</div>
             </div>
-
-            <div class="cheat-item" onclick="setCheat('<!DOCTYPE html><html><body style=\'background-color:yellow\'><h1>Yellow Screen</h1></body></html>')">
-                <span>Solution 2: Yellow Background</span>
-                <span class="code-preview">bg: yellow</span>
-            </div>
-
-            <div class="cheat-item" onclick="setCheat('<!DOCTYPE html><html><body style=\'background-color:lightgreen\'><h1>Success!</h1></body></html>')">
-                <span>Solution 3: Success Green</span>
-                <span class="code-preview">bg: green</span>
-            </div>
-
-            <!-- ADD YOUR CUSTOM CODES HERE -->
         </div>
-    </div>
-</div>
-
-<!-- Editor Overlay (The "Try it Yourself" window) -->
-<div id="editor-overlay">
-    <div class="editor-header">
-        <button class="close-btn" onclick="closeEditor()">✖ Close</button>
-        <div>Try it Yourself</div>
-        <button class="btn-try" style="margin:0;" onclick="runCode()">Run</button>
-    </div>
-    <div class="editor-main">
-        <div class="code-area">
-            <textarea id="editor-input" spellcheck="false"></textarea>
-        </div>
-        <div class="result-area">
-            <iframe id="editor-output"></iframe>
-        </div>
-    </div>
+    </main>
 </div>
 
 <script>
-    const editorOverlay = document.getElementById('editor-overlay');
-    const editorInput = document.getElementById('editor-input');
-    const editorOutput = document.getElementById('editor-output');
-
-    function openEditor() {
-        editorOverlay.style.display = 'flex';
-        editorInput.value = document.getElementById('code-to-copy').innerText;
-        runCode();
-    }
-
-    function closeEditor() {
-        editorOverlay.style.display = 'none';
-    }
-
     function runCode() {
-        const code = editorInput.value;
-        const doc = editorOutput.contentWindow.document;
-        doc.open();
-        doc.write(code);
-        doc.close();
+        const code = document.getElementById('htmlCode').value;
+        const frame = document.getElementById('resultFrame');
+        frame.contentDocument.open();
+        frame.contentDocument.write(code);
+        frame.contentDocument.close();
     }
 
-    // Cheat Logic: Sets the code in the editor and runs it instantly
     function setCheat(code) {
-        editorInput.value = code;
+        document.getElementById('htmlCode').value = code;
         runCode();
     }
+
+    // Initialize with a sample
+    window.onload = () => {
+        document.getElementById('htmlCode').value = "<h1>Start Coding!</h1>";
+        runCode();
+    };
 </script>
 
 </body>

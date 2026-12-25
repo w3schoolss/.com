@@ -57,7 +57,7 @@
             align-items: center;
             justify-content: center;
             text-decoration: none;
-            margin-right: 18px;
+            margin-right: 14px;
             height: 44px;
             cursor: pointer;
         }
@@ -76,7 +76,7 @@
         .top-nav-links a {
             display: flex;
             align-items: center;
-            padding: 0 16px;
+            padding: 0 14px;
             text-decoration: none;
             color: #000;
             font-size: 16px;
@@ -92,7 +92,7 @@
 
         .search-box {
             position: relative;
-            margin-left: 12px;
+            margin-left: 10px;
         }
 
         .search-box input {
@@ -101,7 +101,7 @@
             border: 1px solid #ccc;
             font-family: 'Source Sans 3', sans-serif;
             font-size: 15px;
-            width: 175px;
+            width: 170px;
             outline: none;
             font-style: italic;
         }
@@ -120,10 +120,20 @@
             cursor: pointer;
         }
 
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-left: 14px;
+            font-size: 17px;
+            color: #282A35;
+            cursor: pointer;
+        }
+
         .header-right {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .header-text-btn {
@@ -131,7 +141,7 @@
             color: #000;
             font-size: 15px;
             font-weight: 600;
-            padding: 7px 14px;
+            padding: 7px 12px;
             border-radius: 25px;
             cursor: pointer;
         }
@@ -140,11 +150,37 @@
             background-color: #f1f1f1;
         }
 
+        .btn-app {
+            position: relative;
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: #000;
+            cursor: pointer;
+        }
+
+        .badge-new {
+            position: absolute;
+            top: -8px;
+            right: -6px;
+            background: #FFF4A3;
+            color: #000;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 1px 5px;
+            border-radius: 10px;
+            border: 1px solid #e6d870;
+        }
+
         .btn-courses {
             background-color: var(--w3-purple);
             color: #fff;
             border: none;
-            padding: 8px 18px;
+            padding: 8px 16px;
             border-radius: 25px;
             font-family: 'Source Sans 3', sans-serif;
             font-size: 15px;
@@ -156,7 +192,7 @@
             background-color: var(--w3-green);
             color: #fff;
             border: none;
-            padding: 8px 20px;
+            padding: 8px 18px;
             border-radius: 25px;
             font-family: 'Source Sans 3', sans-serif;
             font-size: 15px;
@@ -189,11 +225,11 @@
         .sub-navbar a {
             color: #f1f1f1;
             text-decoration: none;
-            padding: 0 15px;
+            padding: 0 14px;
             height: 100%;
             display: flex;
             align-items: center;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             letter-spacing: 0.6px;
             cursor: pointer;
@@ -226,7 +262,7 @@
         }
 
         .left-sidebar::-webkit-scrollbar {
-            width: 10px;
+            width: 8px;
         }
 
         .left-sidebar::-webkit-scrollbar-thumb {
@@ -234,14 +270,18 @@
         }
 
         .sidebar-heading {
-            font-size: 21px;
-            font-weight: 400;
+            font-size: 16px;
+            font-weight: 700;
             padding: 4px 16px 8px;
             color: #000;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
         }
 
         .left-sidebar a {
-            display: block;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             padding: 3px 16px;
             text-decoration: none;
             color: #000;
@@ -257,6 +297,7 @@
         .left-sidebar a.active-topic {
             background-color: var(--w3-green);
             color: #fff;
+            font-weight: 600;
         }
 
         .main-content {
@@ -269,21 +310,69 @@
         .tutorial-article {
             flex: 1;
             padding: 25px 32px 60px;
-            max-width: 920px;
+            max-width: 960px;
             border-right: 1px solid var(--w3-border);
+        }
+
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
         }
 
         .tutorial-article h1 {
             font-size: 42px;
             font-weight: 400;
-            margin-bottom: 18px;
             line-height: 1.2;
+        }
+
+        .bookmark-icon {
+            font-size: 22px;
+            color: var(--w3-green);
+            cursor: pointer;
         }
 
         .nav-buttons-row {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             margin-bottom: 24px;
+            gap: 10px;
+        }
+
+        .btn-home-outline {
+            background-color: #fff;
+            color: #000;
+            border: 1px solid #ccc;
+            padding: 8px 18px;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-home-outline:hover {
+            background-color: #f1f1f1;
+        }
+
+        .btn-adventure-mid {
+            background-color: #fff;
+            color: #000;
+            border: 1px solid #282A35;
+            border-bottom: 3px solid #282A35;
+            padding: 7px 22px;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .btn-adventure-mid:hover {
+            background-color: #f8f9fa;
         }
 
         .w3-nav-btn {
@@ -292,7 +381,7 @@
             border: none;
             padding: 9px 19px;
             font-family: 'Source Sans 3', sans-serif;
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 600;
             border-radius: 5px;
             cursor: pointer;
@@ -303,26 +392,56 @@
             background-color: var(--w3-green-hover);
         }
 
-        .intro-box {
-            background-color: var(--w3-light-green);
-            padding: 32px;
-            border-radius: 5px;
-            margin-bottom: 28px;
+        .split-intro-card {
+            display: flex;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 18px;
+            background: #fff;
         }
 
-        .intro-box p {
+        .intro-left {
+            flex: 1.1;
+            padding: 28px 30px;
+            background: #fff;
+        }
+
+        .intro-left-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .html5-badge {
+            background: #E44D26;
+            color: #fff;
+            font-weight: 900;
+            font-size: 14px;
+            padding: 4px 8px;
+            border-radius: 3px;
+        }
+
+        .intro-left h3 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .intro-left p {
             font-size: 16px;
             margin-bottom: 14px;
             line-height: 1.5;
+            color: #222;
         }
 
         .btn-start-learning {
             background-color: var(--w3-green);
             color: #fff;
             border: none;
-            padding: 11px 25px;
+            padding: 10px 22px;
             font-family: 'Source Sans 3', sans-serif;
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 600;
             border-radius: 5px;
             cursor: pointer;
@@ -333,16 +452,167 @@
             background-color: var(--w3-green-hover);
         }
 
+        .intro-right {
+            flex: 1;
+            background-color: #EDF6F9;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            border-left: 1px solid #e5eef2;
+        }
+
+        .adv-text span {
+            font-size: 10px;
+            font-weight: 700;
+            color: #555;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .adv-text h4 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        .adv-text p {
+            font-size: 13px;
+            color: #444;
+            line-height: 1.4;
+            margin-bottom: 14px;
+        }
+
+        .store-badges {
+            display: flex;
+            gap: 8px;
+        }
+
+        .store-btn {
+            background: #000;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .phone-mockup {
+            width: 82px;
+            height: 148px;
+            background: #88C070;
+            border: 4px solid #1d2a35;
+            border-radius: 12px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 6px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+        }
+
+        .phone-screen-top {
+            background: #fff;
+            height: 24px;
+            border-radius: 4px;
+        }
+
+        .phone-screen-path {
+            background: #E8D5B7;
+            height: 60px;
+            border-radius: 4px;
+            border: 2px dashed #8B7355;
+        }
+
+        .phone-screen-bot {
+            background: var(--w3-green);
+            height: 18px;
+            border-radius: 4px;
+        }
+
+        .progress-track-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            gap: 20px;
+        }
+
+        .progress-bar-bg {
+            flex: 1;
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            width: 5%;
+            height: 100%;
+            background: var(--w3-green);
+        }
+
+        .track-signin {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .track-signin a {
+            color: var(--w3-green);
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .social-mini-icons {
+            display: flex;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            color: #333;
+        }
+
         hr.divider {
             border: 0;
             border-top: 1px solid #eee;
-            margin: 28px 0;
+            margin: 24px 0;
+        }
+
+        .section-header-share {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
         }
 
         .tutorial-article h2 {
             font-size: 32px;
             font-weight: 400;
-            margin-bottom: 12px;
+        }
+
+        .share-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #666;
+        }
+
+        .share-links span {
+            background: #f1f1f1;
+            padding: 4px 7px;
+            border-radius: 3px;
+            cursor: pointer;
+            color: #000;
         }
 
         .tutorial-article > p {
@@ -398,61 +668,73 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 20px;
+            gap: 16px;
         }
 
-        .promo-card {
+        .adv-banner-card {
             width: 100%;
-            background: linear-gradient(180deg, #96D4D4 0%, #D9EEE1 100%);
-            border-radius: 8px;
-            padding: 20px 14px;
-            text-align: center;
-            border: 1px solid #cce5e5;
+            background: linear-gradient(180deg, #96D4D4 0%, #B8E2E2 100%);
+            border-radius: 6px;
+            padding: 18px 14px;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
         }
 
-        .promo-card h4 {
-            font-size: 20px;
+        .adv-banner-card h4 {
+            font-size: 21px;
             font-weight: 900;
-            color: var(--w3-dark);
-            margin-bottom: 10px;
-            line-height: 1.2;
+            color: #1d2a35;
+            line-height: 1.15;
+            margin: 10px 0 8px;
+            font-family: 'Source Code Pro', monospace;
         }
 
-        .promo-card p {
-            font-size: 14px;
-            color: #333;
-            margin-bottom: 15px;
+        .adv-banner-card p {
+            font-size: 12px;
+            color: #1d2a35;
+            margin-bottom: 14px;
+            line-height: 1.4;
         }
 
-        .promo-card button {
+        .adv-banner-card button {
             background-color: var(--w3-green);
             color: #fff;
             border: none;
-            padding: 8px 18px;
-            border-radius: 20px;
-            font-family: 'Source Sans 3', sans-serif;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-family: 'Source Code Pro', monospace;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 12px;
             cursor: pointer;
+        }
+
+        .right-socials {
+            display: flex;
+            gap: 8px;
+            font-size: 16px;
+            color: #282A35;
+            margin: 4px 0;
         }
 
         .dark-promo-card {
             width: 100%;
             background-color: var(--w3-dark);
             color: #fff;
-            border-radius: 8px;
-            padding: 22px 14px;
+            border-radius: 6px;
+            padding: 20px 14px;
             text-align: center;
         }
 
         .dark-promo-card h4 {
-            font-size: 19px;
+            font-size: 16px;
             margin-bottom: 10px;
-            color: #FFF4A3;
+            color: #fff;
+            font-family: 'Source Code Pro', monospace;
         }
 
         .dark-promo-card p {
-            font-size: 14px;
+            font-size: 13px;
             color: #ddd;
             margin-bottom: 15px;
         }
@@ -571,9 +853,12 @@
         .kw { color: mediumblue; }
         .str { color: brown; }
 
-        @media (max-width: 992px) {
-            .right-sidebar { display: none; }
-            .top-nav-links, .header-text-btn { display: none; }
+        @media (max-width: 1100px) {
+            .right-sidebar, .intro-right { display: none; }
+        }
+
+        @media (max-width: 900px) {
+            .top-nav-links, .header-text-btn, .btn-app { display: none; }
         }
 
         @media (max-width: 768px) {
@@ -595,19 +880,24 @@
                 </svg>
             </a>
             <nav class="top-nav-links">
+                <a href="#" onclick="switchLang('html')">Menu &#9662;</a>
                 <a href="#" onclick="switchLang('html')">Tutorials &#9662;</a>
                 <a href="#" onclick="openEditor()">Exercises &#9662;</a>
                 <a href="#" onclick="openEditor()">Certificates &#9662;</a>
-                <a href="#" onclick="openEditor()">Services &#9662;</a>
             </nav>
             <div class="search-box">
                 <input type="text" id="search-input" placeholder="Search...">
                 <span onclick="handleSearch()">&#128269;</span>
             </div>
+            <div class="header-icons">
+                <span title="Toggle Dark Mode">&#9680;</span>
+                <span title="More">&#8942;</span>
+            </div>
         </div>
         <div class="header-right">
             <a class="header-text-btn" onclick="openEditor()">Spaces</a>
             <a class="header-text-btn" onclick="openEditor()">Upgrade</a>
+            <button class="btn-app" onclick="openEditor()">W3Schools app <span class="badge-new">NEW</span></button>
             <button class="btn-courses" onclick="openEditor()">Paid Courses</button>
             <button class="btn-signin" onclick="openEditor()">Sign In</button>
         </div>
@@ -620,13 +910,23 @@
         <a onclick="switchLang('sql', this)">SQL</a>
         <a onclick="switchLang('python', this)">PYTHON</a>
         <a onclick="switchLang('java', this)">JAVA</a>
-        <a onclick="switchLang('php', this)">PHP</a>
+        <a onclick="switchLang('html', this)">C</a>
         <a onclick="switchLang('cpp', this)">C++</a>
+        <a onclick="switchLang('html', this)">C#</a>
+        <a onclick="switchLang('php', this)">PHP</a>
+        <a onclick="switchLang('python', this)">AI</a>
+        <a onclick="switchLang('html', this)">AWS</a>
         <a onclick="switchLang('css', this)">W3.CSS</a>
         <a onclick="switchLang('sql', this)">MYSQL</a>
+        <a onclick="switchLang('html', this)">EXCEL</a>
+        <a onclick="switchLang('html', this)">HOW TO</a>
         <a onclick="switchLang('js', this)">REACT</a>
         <a onclick="switchLang('python', this)">NUMPY</a>
         <a onclick="switchLang('python', this)">PANDAS</a>
+        <a onclick="switchLang('html', this)">RUST</a>
+        <a onclick="switchLang('html', this)">BASH</a>
+        <a onclick="switchLang('python', this)">R</a>
+        <a onclick="switchLang('python', this)">DSA</a>
         <a onclick="switchLang('js', this)">TYPESCRIPT</a>
     </nav>
 
@@ -635,23 +935,59 @@
 
         <div class="main-content">
             <main class="tutorial-article">
-                <h1 id="page-title">HTML Tutorial</h1>
+                <div class="title-row">
+                    <h1 id="page-title">HTML Tutorial</h1>
+                    <span class="bookmark-icon" title="Bookmark">&#9734;</span>
+                </div>
 
                 <div class="nav-buttons-row">
-                    <button class="w3-nav-btn" onclick="prevTopic()">&#10094; Home</button>
+                    <button class="btn-home-outline" onclick="prevTopic()">&#10094; Home</button>
+                    <button class="btn-adventure-mid" onclick="openEditor()">TRY ADVENTURE MODE</button>
                     <button class="w3-nav-btn" onclick="nextTopic()">Next &#10095;</button>
                 </div>
 
-                <div class="intro-box" id="intro-content">
-                    <p>HTML is the standard markup language for Web pages.</p>
-                    <p>With HTML you can create your own Website.</p>
-                    <p>HTML is easy to learn - You will enjoy it!</p>
-                    <button class="btn-start-learning" onclick="nextTopic()">Start learning HTML now &raquo;</button>
+                <div class="split-intro-card">
+                    <div class="intro-left" id="intro-content"></div>
+                    <div class="intro-right">
+                        <div class="adv-text">
+                            <span>NEW - W3SCHOOLS ADVENTURE APP</span>
+                            <h4>Adventure Mode</h4>
+                            <p>Learn HTML in bite-sized quests with XP and streaks. Your progress grows for each new adventure! Free on iOS and Android.</p>
+                            <div class="store-badges">
+                                <button class="store-btn" onclick="openEditor()">&#63743; App Store</button>
+                                <button class="store-btn" onclick="openEditor()">&#9654; Google Play</button>
+                            </div>
+                        </div>
+                        <div class="phone-mockup">
+                            <div class="phone-screen-top"></div>
+                            <div class="phone-screen-path"></div>
+                            <div class="phone-screen-bot"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-track-row">
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill"></div>
+                    </div>
+                    <div class="track-signin">
+                        <span><a onclick="openEditor()">Sign in</a> to track your progress</span>
+                        <div class="social-mini-icons">
+                            <span>G</span>
+                            <span>&#9679;</span>
+                            <span>&#9787;</span>
+                        </div>
+                    </div>
                 </div>
 
                 <hr class="divider">
 
-                <h2>Learning by Examples</h2>
+                <div class="section-header-share">
+                    <h2>Learning by Examples</h2>
+                    <div class="share-links">
+                        SHARE <span>&#120143;</span> <span>f</span> <span>in</span> <span>&#9993;</span>
+                    </div>
+                </div>
                 <p id="example-desc">With our "Try it Yourself" editor, you can edit the HTML code and view the result in the browser:</p>
 
                 <div class="example-wrapper">
@@ -669,14 +1005,27 @@
             </main>
 
             <aside class="right-sidebar">
-                <div class="promo-card">
-                    <h4>CODING IS AN ADVENTURE</h4>
-                    <p>Learn languages, practice coding, and earn certificates.</p>
+                <div class="adv-banner-card">
+                    <svg viewBox="0 0 110 88" style="height: 26px; width: auto;" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5.5 11.5L22.5 64H34.5L44.5 31.5L54.5 64H66.5L83.5 11.5H71.2L60.2 47.8L49.5 11.5H39.5L28.8 47.8L17.8 11.5H5.5Z" fill="#1d2a35"/>
+                        <path d="M84.5 11.5H104.5V19.2L94.8 29.8C101.2 31.2 105.5 35.8 105.5 42.6C105.5 51.8 98.4 57.5 88.6 57.5C82.4 57.5 77.6 55.2 74.8 51.4L81.6 45.2C83.4 47.5 85.8 48.8 88.6 48.8C92.6 48.8 95.2 46.4 95.2 42.8C95.2 39.1 92.4 36.8 87.8 36.8H84.8V29.8L93.4 20.2H84.5V11.5Z" fill="#1d2a35"/>
+                        <text x="53" y="81" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.4" fill="#1d2a35">schools</text>
+                    </svg>
+                    <h4>CODING<br>IS AN<br>ADVENTURE</h4>
+                    <p>Five languages, XP, streaks and a fox.</p>
                     <button onclick="openEditor()">GET IT FREE</button>
                 </div>
 
+                <div class="right-socials">
+                    <span>&#9635;</span>
+                    <span>in</span>
+                    <span>f</span>
+                    <span>&#9737;</span>
+                    <span>&#9835;</span>
+                </div>
+
                 <div class="dark-promo-card">
-                    <h4>W3Schools Spaces</h4>
+                    <h4>OUTPUT VARIABLES</h4>
                     <p>Build and host your own website with W3Schools Spaces.</p>
                     <button onclick="openEditor()">Get Started</button>
                 </div>
@@ -710,78 +1059,80 @@
     </div>
 
     <script>
+        const htmlDefaultExample = {
+            highlighted: `<span class="tag">&lt;</span><span class="tagname">!DOCTYPE</span> <span class="attr">html</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">html</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">head</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">title</span><span class="tag">&gt;</span>Page Title<span class="tag">&lt;</span><span class="tagname">/title</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">/head</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">body</span><span class="tag">&gt;</span>\n\n<span class="tag">&lt;</span><span class="tagname">h1</span><span class="tag">&gt;</span>This is a Heading<span class="tag">&lt;</span><span class="tagname">/h1</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">p</span><span class="tag">&gt;</span>This is a paragraph.<span class="tag">&lt;</span><span class="tagname">/p</span><span class="tag">&gt;</span>\n\n<span class="tag">&lt;</span><span class="tagname">/body</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">/html</span><span class="tag">&gt;</span>`,
+            raw: `<!DOCTYPE html>\n<html>\n<head>\n<title>Page Title</title>\n</head>\n<body>\n\n<h1>This is a Heading</h1>\n<p>This is a paragraph.</p>\n\n</body>\n</html>`
+        };
+
+        const htmlTopicsList = [
+            { name: "HTML HOME", title: "HTML Tutorial" },
+            { name: "HTML Introduction", title: "HTML Introduction" },
+            { name: "HTML Editors", title: "HTML Editors" },
+            { name: "HTML Basic", title: "HTML Basic Examples" },
+            { name: "HTML Elements", title: "HTML Elements" },
+            { name: "HTML Attributes", title: "HTML Attributes" },
+            { name: "HTML Headings", title: "HTML Headings" },
+            { name: "HTML Paragraphs", title: "HTML Paragraphs" },
+            { name: "HTML Styles", title: "HTML Styles" },
+            { name: "HTML Project I", title: "HTML Project I" },
+            { name: "HTML Formatting", title: "HTML Text Formatting" },
+            { name: "HTML Quotations", title: "HTML Quotation Elements" },
+            { name: "HTML Comments", title: "HTML Comments" },
+            { name: "HTML Colors", title: "HTML Colors", sub: true },
+            { name: "HTML CSS", title: "HTML Styles - CSS" },
+            { name: "HTML Project II", title: "HTML Project II" },
+            { name: "HTML Links", title: "HTML Links", sub: true },
+            { name: "HTML Images", title: "HTML Images", sub: true },
+            { name: "HTML Favicon", title: "HTML Favicon" },
+            { name: "HTML Page Title", title: "HTML Page Title" },
+            { name: "HTML Tables", title: "HTML Tables", sub: true },
+            { name: "HTML Lists", title: "HTML Lists", sub: true },
+            { name: "HTML Project III", title: "HTML Project III" },
+            { name: "HTML Block & Inline", title: "HTML Block and Inline Elements" },
+            { name: "HTML Div", title: "HTML Div Element" },
+            { name: "HTML Classes", title: "HTML class Attribute" },
+            { name: "HTML Id", title: "HTML id Attribute" },
+            { name: "HTML Project IV", title: "HTML Project IV" },
+            { name: "HTML Global Attributes", title: "HTML Global Attributes" },
+            { name: "HTML Buttons", title: "HTML Buttons" },
+            { name: "HTML Iframes", title: "HTML Iframes" },
+            { name: "HTML JavaScript", title: "HTML JavaScript" },
+            { name: "HTML File Paths", title: "HTML File Paths" },
+            { name: "HTML Head", title: "HTML Head Element" },
+            { name: "HTML Layout", title: "HTML Layout Elements" },
+            { name: "HTML Responsive", title: "HTML Responsive Web Design" },
+            { name: "HTML Project V", title: "HTML Project V" },
+            { name: "HTML Computercode", title: "HTML Computer Code Elements" },
+            { name: "HTML Semantics", title: "HTML Semantic Elements" },
+            { name: "HTML Project VI", title: "HTML Project VI" },
+            { name: "HTML Dialog", title: "HTML Dialog Element" },
+            { name: "HTML Details", title: "HTML Details Element" },
+            { name: "HTML Style Guide", title: "HTML Style Guide" }
+        ];
+
         const tutorialsData = {
             html: {
-                heading: "HTML Tutorial",
-                topics: [
-                    {
-                        name: "HTML HOME",
-                        title: "HTML Tutorial",
-                        intro: ["HTML is the standard markup language for Web pages.", "With HTML you can create your own Website.", "HTML is easy to learn - You will enjoy it!"],
-                        desc: "With our \"Try it Yourself\" editor, you can edit the HTML code and view the result in the browser:",
-                        highlighted: `<span class="tag">&lt;</span><span class="tagname">!DOCTYPE</span> <span class="attr">html</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">html</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">head</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">title</span><span class="tag">&gt;</span>Page Title<span class="tag">&lt;</span><span class="tagname">/title</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">/head</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">body</span><span class="tag">&gt;</span>\n\n<span class="tag">&lt;</span><span class="tagname">h1</span><span class="tag">&gt;</span>This is a Heading<span class="tag">&lt;</span><span class="tagname">/h1</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">p</span><span class="tag">&gt;</span>This is a paragraph.<span class="tag">&lt;</span><span class="tagname">/p</span><span class="tag">&gt;</span>\n\n<span class="tag">&lt;</span><span class="tagname">/body</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">/html</span><span class="tag">&gt;</span>`,
-                        raw: `<!DOCTYPE html>\n<html>\n<head>\n<title>Page Title</title>\n</head>\n<body>\n\n<h1>This is a Heading</h1>\n<p>This is a paragraph.</p>\n\n</body>\n</html>`
-                    },
-                    {
-                        name: "HTML Introduction",
-                        title: "HTML Introduction",
-                        intro: ["HTML stands for Hyper Text Markup Language.", "HTML is the standard markup language for creating Web pages.", "HTML describes the structure of a Web page."],
-                        desc: "A Simple HTML Document:",
-                        highlighted: `<span class="tag">&lt;</span><span class="tagname">!DOCTYPE</span> <span class="attr">html</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">html</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">body</span><span class="tag">&gt;</span>\n\n<span class="tag">&lt;</span><span class="tagname">h1</span><span class="tag">&gt;</span>My First Heading<span class="tag">&lt;</span><span class="tagname">/h1</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">p</span><span class="tag">&gt;</span>My first paragraph.<span class="tag">&lt;</span><span class="tagname">/p</span><span class="tag">&gt;</span>\n\n<span class="tag">&lt;</span><span class="tagname">/body</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">/html</span><span class="tag">&gt;</span>`,
-                        raw: `<!DOCTYPE html>\n<html>\n<body>\n\n<h1>My First Heading</h1>\n<p>My first paragraph.</p>\n\n</body>\n</html>`
-                    },
-                    {
-                        name: "HTML Elements",
-                        title: "HTML Elements",
-                        intro: ["An HTML element is defined by a start tag, some content, and an end tag.", "The HTML element is everything from the start tag to the end tag."],
-                        desc: "Example of nested HTML elements:",
-                        highlighted: `<span class="tag">&lt;</span><span class="tagname">h1</span><span class="tag">&gt;</span>Heading Element<span class="tag">&lt;</span><span class="tagname">/h1</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">p</span><span class="tag">&gt;</span>Paragraph Element<span class="tag">&lt;</span><span class="tagname">/p</span><span class="tag">&gt;</span>`,
-                        raw: `<!DOCTYPE html>\n<html>\n<body>\n\n<h1>Heading Element</h1>\n<p>Paragraph Element</p>\n\n</body>\n</html>`
-                    },
-                    {
-                        name: "HTML Attributes",
-                        title: "HTML Attributes",
-                        intro: ["HTML attributes provide additional information about HTML elements.", "Attributes are always specified in the start tag."],
-                        desc: "The href Attribute Example:",
-                        highlighted: `<span class="tag">&lt;</span><span class="tagname">a</span> <span class="attr">href</span>=<span class="val">"https://www.w3schools.com"</span><span class="tag">&gt;</span>Visit W3Schools<span class="tag">&lt;</span><span class="tagname">/a</span><span class="tag">&gt;</span>`,
-                        raw: `<!DOCTYPE html>\n<html>\n<body>\n\n<h2>The href Attribute</h2>\n<a href="https://www.w3schools.com">Visit W3Schools</a>\n\n</body>\n</html>`
-                    },
-                    {
-                        name: "HTML Headings",
-                        title: "HTML Headings",
-                        intro: ["HTML headings are titles or subtitles that you want to display on a webpage.", "HTML headings are defined with the <h1> to <h6> tags."],
-                        desc: "Headings Example:",
-                        highlighted: `<span class="tag">&lt;</span><span class="tagname">h1</span><span class="tag">&gt;</span>Heading 1<span class="tag">&lt;</span><span class="tagname">/h1</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">h2</span><span class="tag">&gt;</span>Heading 2<span class="tag">&lt;</span><span class="tagname">/h2</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">h3</span><span class="tag">&gt;</span>Heading 3<span class="tag">&lt;</span><span class="tagname">/h3</span><span class="tag">&gt;</span>`,
-                        raw: `<!DOCTYPE html>\n<html>\n<body>\n\n<h1>Heading 1</h1>\n<h2>Heading 2</h2>\n<h3>Heading 3</h3>\n\n</body>\n</html>`
-                    },
-                    {
-                        name: "HTML Paragraphs",
-                        title: "HTML Paragraphs",
-                        intro: ["A paragraph always starts on a new line, and is usually a block of text.", "The HTML <p> element defines a paragraph."],
-                        desc: "Paragraphs Example:",
-                        highlighted: `<span class="tag">&lt;</span><span class="tagname">p</span><span class="tag">&gt;</span>This is a paragraph.<span class="tag">&lt;</span><span class="tagname">/p</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">p</span><span class="tag">&gt;</span>This is another paragraph.<span class="tag">&lt;</span><span class="tagname">/p</span><span class="tag">&gt;</span>`,
-                        raw: `<!DOCTYPE html>\n<html>\n<body>\n\n<p>This is a paragraph.</p>\n<p>This is another paragraph.</p>\n\n</body>\n</html>`
-                    },
-                    {
-                        name: "HTML Tables",
-                        title: "HTML Tables",
-                        intro: ["HTML tables allow web developers to arrange data into rows and columns."],
-                        desc: "Table Example:",
-                        highlighted: `<span class="tag">&lt;</span><span class="tagname">table</span> <span class="attr">border</span>=<span class="val">"1"</span><span class="tag">&gt;</span>\n  <span class="tag">&lt;</span><span class="tagname">tr</span><span class="tag">&gt;</span><span class="tag">&lt;</span><span class="tagname">th</span><span class="tag">&gt;</span>Company<span class="tag">&lt;</span><span class="tagname">/th</span><span class="tag">&gt;</span><span class="tag">&lt;</span><span class="tagname">th</span><span class="tag">&gt;</span>Country<span class="tag">&lt;</span><span class="tagname">/th</span><span class="tag">&gt;</span><span class="tag">&lt;</span><span class="tagname">/tr</span><span class="tag">&gt;</span>\n  <span class="tag">&lt;</span><span class="tagname">tr</span><span class="tag">&gt;</span><span class="tag">&lt;</span><span class="tagname">td</span><span class="tag">&gt;</span>Alfreds Futterkiste<span class="tag">&lt;</span><span class="tagname">/td</span><span class="tag">&gt;</span><span class="tag">&lt;</span><span class="tagname">td</span><span class="tag">&gt;</span>Germany<span class="tag">&lt;</span><span class="tagname">/td</span><span class="tag">&gt;</span><span class="tag">&lt;</span><span class="tagname">/tr</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">/table</span><span class="tag">&gt;</span>`,
-                        raw: `<!DOCTYPE html>\n<html>\n<body>\n\n<table border="1" cellpadding="8">\n  <tr><th>Company</th><th>Country</th></tr>\n  <tr><td>Alfreds Futterkiste</td><td>Germany</td></tr>\n</table>\n\n</body>\n</html>`
-                    },
-                    {
-                        name: "HTML Forms",
-                        title: "HTML Forms",
-                        intro: ["An HTML form is used to collect user input. The user input is most often sent to a server for processing."],
-                        desc: "Form Example:",
-                        highlighted: `<span class="tag">&lt;</span><span class="tagname">form</span><span class="tag">&gt;</span>\n  <span class="tag">&lt;</span><span class="tagname">label</span><span class="tag">&gt;</span>First name:<span class="tag">&lt;</span><span class="tagname">/label</span><span class="tag">&gt;</span><span class="tag">&lt;</span><span class="tagname">br</span><span class="tag">&gt;</span>\n  <span class="tag">&lt;</span><span class="tagname">input</span> <span class="attr">type</span>=<span class="val">"text"</span> <span class="attr">value</span>=<span class="val">"John"</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">/form</span><span class="tag">&gt;</span>`,
-                        raw: `<!DOCTYPE html>\n<html>\n<body>\n\n<form>\n  <label>First name:</label><br>\n  <input type="text" value="John"><br><br>\n  <input type="submit" value="Submit">\n</form>\n\n</body>\n</html>`
-                    }
-                ]
+                heading: "HTML TUTORIAL",
+                badge: "5",
+                cardTitle: "Learn HTML",
+                topics: htmlTopicsList.map(item => ({
+                    name: item.name,
+                    sub: item.sub || false,
+                    title: item.title,
+                    intro: [
+                        "HTML is the standard markup language for Web pages.",
+                        "With HTML you can create your own Website.",
+                        "HTML is easy to learn - You will enjoy it!"
+                    ],
+                    desc: "With our \"Try it Yourself\" editor, you can edit the HTML code and view the result in the browser:",
+                    highlighted: htmlDefaultExample.highlighted,
+                    raw: htmlDefaultExample.raw
+                }))
             },
             css: {
-                heading: "CSS Tutorial",
+                heading: "CSS TUTORIAL",
+                badge: "3",
+                cardTitle: "Learn CSS",
                 topics: [
                     {
                         name: "CSS HOME",
@@ -798,19 +1149,13 @@
                         desc: "CSS Element Selector:",
                         highlighted: `<span class="tagname">p</span> {\n  <span class="attr">text-align</span>: <span class="val">center</span>;\n  <span class="attr">color</span>: <span class="val">red</span>;\n}`,
                         raw: `<!DOCTYPE html>\n<html>\n<head>\n<style>\np {\n  text-align: center;\n  color: red;\n}\n</style>\n</head>\n<body>\n\n<p>Every paragraph will be affected by the style.</p>\n\n</body>\n</html>`
-                    },
-                    {
-                        name: "CSS Colors",
-                        title: "CSS Colors",
-                        intro: ["Colors are specified using predefined color names, or RGB, HEX, HSL, RGBA, HSLA values."],
-                        desc: "Background Color Example:",
-                        highlighted: `<span class="tag">&lt;</span><span class="tagname">h1</span> <span class="attr">style</span>=<span class="val">"background-color:DodgerBlue;"</span><span class="tag">&gt;</span>Hello World<span class="tag">&lt;</span><span class="tagname">/h1</span><span class="tag">&gt;</span>`,
-                        raw: `<!DOCTYPE html>\n<html>\n<body>\n\n<h1 style="background-color:DodgerBlue; color:white; padding:10px;">Hello World</h1>\n\n</body>\n</html>`
                     }
                 ]
             },
             js: {
-                heading: "JS Tutorial",
+                heading: "JS TUTORIAL",
+                badge: "JS",
+                cardTitle: "Learn JavaScript",
                 topics: [
                     {
                         name: "JS HOME",
@@ -819,32 +1164,28 @@
                         desc: "JavaScript Example:",
                         highlighted: `<span class="tag">&lt;</span><span class="tagname">button</span> <span class="attr">onclick</span>=<span class="val">"document.getElementById('demo').innerHTML = Date()"</span><span class="tag">&gt;</span>\nClick me to display Date and Time.\n<span class="tag">&lt;</span><span class="tagname">/button</span><span class="tag">&gt;</span>`,
                         raw: `<!DOCTYPE html>\n<html>\n<body>\n\n<h2>My First JavaScript</h2>\n<button type="button" onclick="document.getElementById('demo').innerHTML = Date()">Click me to display Date and Time.</button>\n<p id="demo"></p>\n\n</body>\n</html>`
-                    },
-                    {
-                        name: "JS Variables",
-                        title: "JavaScript Variables",
-                        intro: ["Variables are Containers for Storing Data.", "JavaScript Variables can be declared in 4 ways: Automatically, Using var, Using let, Using const."],
-                        desc: "Using let Example:",
-                        highlighted: `<span class="kw">let</span> x = 5;\n<span class="kw">let</span> y = 6;\n<span class="kw">let</span> z = x + y;`,
-                        raw: `<!DOCTYPE html>\n<html>\n<body>\n\n<h2>JavaScript Variables</h2>\n<p id="demo"></p>\n<script>\nlet x = 5;\nlet y = 6;\nlet z = x + y;\ndocument.getElementById("demo").innerHTML = "The value of z is: " + z;\n<\/script>\n\n</body>\n</html>`
                     }
                 ]
             },
             sql: {
-                heading: "SQL Tutorial",
+                heading: "SQL TUTORIAL",
+                badge: "DB",
+                cardTitle: "Learn SQL",
                 topics: [
                     {
                         name: "SQL HOME",
                         title: "SQL Tutorial",
-                        intro: ["SQL is a standard language for storing, manipulating and retrieving data in databases.", "Our SQL tutorial will teach you how to use SQL in: MySQL, SQL Server, MS Access, Oracle, Sybase, Informix, Postgres, and other database systems."],
+                        intro: ["SQL is a standard language for storing, manipulating and retrieving data in databases."],
                         desc: "SQL SELECT Example:",
                         highlighted: `<span class="kw">SELECT</span> * <span class="kw">FROM</span> Customers;`,
-                        raw: `<div style="font-family: Arial; padding: 20px;"><h3>Result: SELECT * FROM Customers;</h3><table border="1" cellpadding="8" style="border-collapse:collapse; width:100%;"><tr style="background:#04AA6D; color:white;"><th>ID</th><th>Name</th><th>Country</th></tr><tr><td>1</td><td>Alfreds Futterkiste</td><td>Germany</td></tr><tr><td>2</td><td>Ana Trujillo</td><td>Mexico</td></tr></table></div>`
+                        raw: `<div style="font-family: Arial; padding: 20px;"><h3>Result: SELECT * FROM Customers;</h3><table border="1" cellpadding="8" style="border-collapse:collapse; width:100%;"><tr style="background:#04AA6D; color:white;"><th>ID</th><th>Name</th><th>Country</th></tr><tr><td>1</td><td>Alfreds Futterkiste</td><td>Germany</td></tr></table></div>`
                     }
                 ]
             },
             python: {
-                heading: "Python Tutorial",
+                heading: "PYTHON TUTORIAL",
+                badge: "PY",
+                cardTitle: "Learn Python",
                 topics: [
                     {
                         name: "Python HOME",
@@ -857,12 +1198,14 @@
                 ]
             },
             java: {
-                heading: "Java Tutorial",
+                heading: "JAVA TUTORIAL",
+                badge: "JV",
+                cardTitle: "Learn Java",
                 topics: [
                     {
                         name: "Java HOME",
                         title: "Java Tutorial",
-                        intro: ["Java is a popular programming language.", "Java is used to develop mobile apps, web apps, desktop apps, games and much more."],
+                        intro: ["Java is a popular programming language."],
                         desc: "Java Example:",
                         highlighted: `<span class="kw">public class</span> Main {\n  <span class="kw">public static void</span> main(String[] args) {\n    System.out.println(<span class="str">"Hello World"</span>);\n  }\n}`,
                         raw: `<div style="font-family: monospace; padding: 20px; background: #1e1e1e; color: #fff; height: 100%;"><p style="font-size:18px;">Hello World</p></div>`
@@ -870,7 +1213,9 @@
                 ]
             },
             php: {
-                heading: "PHP Tutorial",
+                heading: "PHP TUTORIAL",
+                badge: "PHP",
+                cardTitle: "Learn PHP",
                 topics: [
                     {
                         name: "PHP HOME",
@@ -883,12 +1228,14 @@
                 ]
             },
             cpp: {
-                heading: "C++ Tutorial",
+                heading: "C++ TUTORIAL",
+                badge: "C++",
+                cardTitle: "Learn C++",
                 topics: [
                     {
                         name: "C++ HOME",
                         title: "C++ Tutorial",
-                        intro: ["C++ is a popular programming language.", "C++ is used to create computer programs, and is one of the most used language in game development."],
+                        intro: ["C++ is a popular programming language."],
                         desc: "C++ Example:",
                         highlighted: `#include &lt;iostream&gt;\n<span class="kw">using namespace</span> std;\n\n<span class="kw">int</span> main() {\n  cout &lt;&lt; <span class="str">"Hello World!"</span>;\n  <span class="kw">return</span> 0;\n}`,
                         raw: `<div style="font-family: monospace; padding: 20px; background: #1e1e1e; color: #fff; height: 100%;"><p style="font-size:18px;">Hello World!</p></div>`
@@ -907,7 +1254,8 @@
 
             langObj.topics.forEach((topic, idx) => {
                 const activeClass = idx === currentTopicIndex ? 'active-topic' : '';
-                html += `<a class="${activeClass}" onclick="selectTopic(${idx})">${topic.name}</a>`;
+                const arrow = topic.sub ? '<span>&#9662;</span>' : '';
+                html += `<a class="${activeClass}" onclick="selectTopic(${idx})">${topic.name}${arrow}</a>`;
             });
 
             sidebar.innerHTML = html;
@@ -920,11 +1268,16 @@
             document.getElementById('page-title').innerText = topic.title;
             document.title = `${topic.title} - W3Schools`;
 
-            let introHtml = '';
+            let introHtml = `
+                <div class="intro-left-header">
+                    <span class="html5-badge">${langObj.badge}</span>
+                    <h3>${langObj.cardTitle}</h3>
+                </div>
+            `;
             topic.intro.forEach(line => {
                 introHtml += `<p>${line}</p>`;
             });
-            introHtml += `<button class="btn-start-learning" onclick="nextTopic()">Start learning ${currentLang.toUpperCase()} now &raquo;</button>`;
+            introHtml += `<button class="btn-start-learning" onclick="nextTopic()">Learn ${currentLang.toUpperCase()} now &rsaquo;</button>`;
             document.getElementById('intro-content').innerHTML = introHtml;
 
             document.getElementById('example-desc').innerText = topic.desc;

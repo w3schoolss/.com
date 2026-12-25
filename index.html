@@ -1,1 +1,146 @@
-<!DOCTYPE html><html lang="en"><head>    <meta charset="UTF-8">    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>HTML Tutorial - W3Schools</title>    <style>        body { font-family: "Verdana", sans-serif; margin: 0; background-color: #ffffff; }        .topnav { background-color: #ffffff; height: 50px; display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid #ddd; position: sticky; top: 0; z-index: 1000; }        .logo { font-size: 25px; font-weight: bold; color: #04AA6D; text-decoration: none; }        .main-layout { display: flex; height: calc(100vh - 50px); }        .sidebar { width: 220px; background-color: #F1F1F1; overflow-y: auto; border-right: 1px solid #ddd; }        .sidebar h3 { padding: 15px; font-size: 18px; margin: 0; background: #ddd; }        .sidebar a { display: block; padding: 10px 15px; text-decoration: none; color: black; font-size: 14px; border-bottom: 1px solid #ddd; }        .sidebar a:hover { background-color: #dadde1; }        .sidebar a.active { background-color: #04AA6D; color: white; }        .content { flex: 1; padding: 25px; overflow-y: auto; }        h1 { font-size: 35px; }        p { font-size: 18px; line-height: 1.6; color: #333; }        .code-container { background-color: #f1f1f1; border-left: 5px solid #04AA6D; padding: 20px; margin-top: 20px; }        .btn-run { background-color: #04AA6D; color: white; border: none; padding: 12px 25px; font-size: 18px; cursor: pointer; border-radius: 5px; float: right; }        .btn-run:hover { background-color: #059862; }        #code-editor { width: 100%; height: 250px; font-family: "Consolas", monospace; font-size: 16px; padding: 10px; border: 1px solid #ccc; margin-top: 15px; display: block; }        #output-window { width: 100%; height: 250px; border: 1px solid #ddd; margin-top: 15px; background-color: white; }        #cheat-menu { position: fixed; bottom: 20px; right: 20px; background: rgba(0,0,0,0.8); color: white; padding: 15px; border-radius: 8px; display: none; z-index: 9999; }        #cheat-menu button { display: block; width: 100%; margin: 5px 0; padding: 5px; cursor: pointer; }    </style></head><body><div class="topnav">    <a href="#" class="logo">W3Schools</a></div><div class="main-layout">    <div class="sidebar">        <h3>HTML Tutorial</h3>        <a href="#" class="active" onclick="loadCheat(1)">1. HTML Intro</a>        <a href="#" onclick="loadCheat(2)">2. HTML Editors</a>        <a href="#" onclick="loadCheat(3)">3. HTML Basics</a>        <a href="#" onclick="loadCheat(4)">4. HTML Attributes</a>    </div>    <div class="content">        <h1 id="title">HTML Introduction</h1>        <p id="description">In this tutorial, you will learn the basics of HTML. Use the editor below to test your code.</p>        <div class="code-container">            <button class="btn-run" onclick="runCode()">Try it Yourself ❯</button>            <div style="clear: both;"></div>            <textarea id="code-editor"><!DOCTYPE html><html><body><h1>Hello World!</h1><p>This is your first code.</p></body></html></textarea>            <iframe id="output-window"></iframe>        </div>    </div></div><div id="cheat-menu">    <strong>Quick Select</strong>    <button onclick="useCheat(1)">Topic 1</button>    <button onclick="useCheat(2)">Topic 2</button>    <button onclick="useCheat(3)">Topic 3</button>    <button onclick="useCheat('close')">Close</button></div><script>    function runCode() {        const code = document.getElementById('code-editor').value;        const frame = document.getElementById('output-window').contentWindow.document;        frame.open();        frame.write(code);        frame.close();    }    const myCheats = {        1: "<!DOCTYPE html><html><body style='background:#e0ffe0'><h1>Task 1 Success</h1></body></html>",        2: "<!DOCTYPE html><html><body style='background:#ffe0e0'><h1>Task 2 Success</h1></body></html>",        3: "<!DOCTYPE html><html><body style='background:#e0e0ff'><h1>Task 3 Success</h1></body></html>"    };    document.addEventListener('keydown', function(e) {        if (e.key === 'c') {            const menu = document.getElementById('cheat-menu');            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';        }    });    function useCheat(id) {        if(id === 'close') {            document.getElementById('cheat-menu').style.display = 'none';            return;        }        document.getElementById('code-editor').value = myCheats[id];        runCode();    }    function loadCheat(num) {        if(num === 1) {            document.getElementById('title').innerText = "HTML Introduction";            document.getElementById('description').innerText = "In this tutorial, you will learn the basics of HTML.";        }    }    window.onload = runCode;</body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Tutorial - W3Schools Clone</title>
+    <style>
+        body { font-family: "Verdana", sans-serif; margin: 0; padding: 0; background-color: #fff; color: #222; overflow: hidden; }
+        .topnav { background-color: #ffffff; height: 50px; display: flex; align-items: center; padding: 0 15px; border-bottom: 1px solid #ddd; justify-content: space-between; }
+        .logo-area { display: flex; align-items: center; }
+        .logo { font-size: 28px; font-weight: bold; color: #04AA6D; text-decoration: none; margin-right: 20px; }
+        .nav-links a { text-decoration: none; color: black; padding: 15px; font-size: 15px; }
+        .nav-links a:hover { background-color: #ddd; }
+        .search-bar { width: 300px; padding: 6px; border: 1px solid #ccc; border-radius: 4px; margin-left: 20px; }
+        .main-container { display: flex; height: calc(100vh - 50px); width: 100%; }
+        .sidebar { width: 200px; background-color: #F1F1F1; overflow-y: auto; border-right: 1px solid #ddd; }
+        .sidebar h3 { font-size: 18px; padding: 15px; margin: 0; background: #ddd; }
+        .sidebar a { display: block; padding: 6px 15px; text-decoration: none; color: black; font-size: 14px; border-bottom: 1px solid #e5e5e5; }
+        .sidebar a:hover { background-color: #dadde1; }
+        .sidebar a.active { background-color: #04AA6D; color: white; }
+        .content { flex: 1; padding: 30px 50px; overflow-y: auto; position: relative; }
+        h1 { font-size: 40px; margin-top: 0; }
+        p { font-size: 18px; line-height: 1.6; color: #333; }
+        .editor-section { margin-top: 25px; border-top: 1px solid #ddd; padding-top: 20px; }
+        .btn-try { background-color: #04AA6D; color: white; border: none; padding: 12px 25px; font-size: 18px; cursor: pointer; border-radius: 5px; margin-bottom: 15px; }
+        .btn-try:hover { background-color: #059862; }
+        .code-split { display: flex; gap: 10px; height: 400px; }
+        textarea, .output-frame { flex: 1; width: 50%; border: 1px solid #ccc; font-family: "Consolas", monospace; font-size: 15px; padding: 10px; }
+        .output-frame { background-color: white; }
+        #cheat-menu { position: fixed; bottom: 20px; right: 20px; background: #333; color: white; padding: 15px; border-radius: 8px; display: none; z-index: 9999; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        #cheat-menu button { display: block; width: 100%; margin: 8px 0; padding: 8px; cursor: pointer; background: #555; color: white; border: none; border-radius: 4px; text-align: left; }
+        #cheat-menu button:hover { background: #04AA6D; }
+    </style>
+</head>
+<body>
+
+<div class="topnav">
+    <div class="logo-area">
+        <a href="#" class="logo">W3Schools</a>
+        <div class="nav-links">
+            <a href="#">Tutorials ▾</a>
+            <a href="#">Exercises</a>
+            <a href="#">Certificates</a>
+        </div>
+        <input type="text" class="search-bar" placeholder="Search...">
+    </div>
+    <div class="user-area">
+        <button style="background:#04AA6D; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer;">Sign in</button>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="sidebar">
+        <h3>HTML Tutorial</h3>
+        <a href="#" class="active" onclick="loadTopic(1)">HTML Home</a>
+        <a href="#" onclick="loadTopic(2)">HTML Introduction</a>
+        <a href="#" onclick="loadTopic(3)">HTML Editors</a>
+        <a href="#" onclick="loadTopic(4)">HTML Basics</a>
+        <a href="#" onclick="loadTopic(5)">HTML Attributes</a>
+        <a href="#" onclick="loadTopic(6)">HTML Elements</a>
+        <a href="#" onclick="loadTopic(7)">HTML Headings</a>
+        <a href="#" onclick="loadTopic(8)">HTML Paragraphs</a>
+        <a href="#" onclick="loadTopic(9)">HTML Styles</a>
+        <a href="#" onclick="loadTopic(10)">HTML Images</a>
+        <a href="#" onclick="loadTopic(11)">HTML Links</a>
+    </div>
+
+    <div class="content">
+        <h1 id="main-title">HTML Introduction</h1>
+        <p id="main-desc">HTML is the standard markup language for Web pages. With HTML you can create your own Website.</p>
+
+        <div class="editor-section">
+            <button class="btn-try" onclick="runCode()">Try it Yourself ❯</button>
+            <div class="code-split">
+                <textarea id="code-input" spellcheck="false"><!DOCTYPE html>
+<html>
+<body>
+
+<h1>My First Heading</h1>
+<p>My first paragraph.</p>
+
+</body>
+</html></textarea>
+                <iframe id="output-window" class="output-frame"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="cheat-menu">
+    <strong>Options</strong>
+    <button onclick="applyCheat(1)">Option 1</button>
+    <button onclick="applyCheat(2)">Option 2</button>
+    <button onclick="applyCheat(3)">Option 3</button>
+</div>
+
+<script>
+    window.onload = function() { runCode(); };
+
+    function runCode() {
+        const code = document.getElementById('code-input').value;
+        const frame = document.getElementById('output-window').contentWindow.document;
+        frame.open();
+        frame.write(code);
+        frame.close();
+    }
+
+    const cheats = {
+        1: "<!DOCTYPE html><html><body style='background:#e0ffe0'><h1>Success!</h1><p>Task 1 Complete</p></body></html>",
+        2: "<!DOCTYPE html><html><body style='background:#ffe0e0'><h1>Success!</h1><p>Task 2 Complete</p></body></html>",
+        3: "<!DOCTYPE html><html><body style='background:#e0e0ff'><h1>Success!</h1><p>Task 3 Complete</p></body></html>"
+    };
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'c' || e.key === 'C') {
+            const menu = document.getElementById('cheat-menu');
+            menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+        }
+    });
+
+    function applyCheat(id) {
+        document.getElementById('code-input').value = cheats[id];
+        runCode();
+    }
+
+    function loadTopic(id) {
+        const titles = ["", "HTML Introduction", "HTML Editors", "HTML Basics", "HTML Attributes", "HTML Elements", "HTML Headings"];
+        const descs = ["", 
+            "HTML is the standard markup language for Web pages.",
+            "An HTML editor is a software program used to write HTML code.",
+            "HTML basics include elements, attributes, and structure.",
+            "Attributes provide additional information about elements.",
+            "Elements are the building blocks of HTML.",
+            "Headings are defined with <h1 to <h6 tags."
+        ];
+        
+        if(id < titles.length) {
+            document.getElementById('main-title').innerText = titles[id];
+            document.getElementById('main-desc').innerText = descs[id];
+        }
+    }
+</script>
+
+</body>
+</html>

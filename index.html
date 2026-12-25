@@ -3,234 +3,811 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>W3Schools Clone - Home</title>
+    <title>W3Schools Online Web Tutorials</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f1f1f1;
+        :root {
+            --w3-green: #04AA6D;
+            --w3-green-hover: #059862;
+            --w3-dark: #282A35;
+            --w3-darker: #1d2a35;
+            --w3-light-green: #D9EEE1;
+            --w3-yellow: #FFF4A3;
+            --w3-yellow-hover: #fff080;
+            --w3-pink: #FFC0C7;
+            --w3-blue: #96D4D4;
+            --w3-grey: #E7E9EB;
+            --w3-light-grey: #F3ECEA;
         }
 
-        .topnav {
-            background-color: white;
-            overflow: hidden;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            color: #000;
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+
+        .top-nav {
             display: flex;
             align-items: center;
-            padding: 5px 20px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            justify-content: space-between;
+            background-color: #ffffff;
+            height: 56px;
+            padding: 0 16px;
             position: sticky;
             top: 0;
             z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
         }
 
-        .topnav a {
-            color: black;
-            padding: 14px 20px;
-            text-decoration: none;
-            font-size: 17px;
-            font-weight: 500;
-        }
-
-        .topnav a:hover {
-            background-color: #ddd;
+        .nav-left {
+            display: flex;
+            align-items: center;
+            height: 100%;
         }
 
         .logo {
-            font-size: 30px;
-            font-weight: bold;
-            color: #04AA6D;
-            margin-right: 20px;
+            display: flex;
+            align-items: center;
             text-decoration: none;
+            margin-right: 16px;
+            font-weight: 900;
+            font-size: 28px;
+            color: var(--w3-green);
+            letter-spacing: -1px;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        .grid-wrapper {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            background-color: white;
-            padding: 30px 20px;
-            text-align: center;
-            border-radius: 5px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-        }
-
-        .card h2 {
-            margin: 0;
-            font-size: 24px;
-            color: #333;
-        }
-
-        .card p {
-            color: #666;
+        .logo span {
             font-size: 14px;
-            margin-top: 10px;
+            color: #000;
+            margin-top: 8px;
+            font-weight: 700;
         }
 
-        #cheat-editor-container {
+        .nav-links {
+            display: flex;
+            height: 100%;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            text-decoration: none;
+            color: #000;
+            font-size: 16px;
+            font-weight: 600;
+            height: 100%;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--w3-green);
+            color: #fff;
+        }
+
+        .nav-search {
+            position: relative;
+            margin-left: 15px;
+        }
+
+        .nav-search input {
+            padding: 7px 35px 7px 15px;
+            border-radius: 25px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            outline: none;
+            width: 180px;
+            font-style: italic;
+        }
+
+        .nav-search input:focus {
+            border-color: var(--w3-green);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-pill {
+            padding: 8px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+        }
+
+        .btn-signup {
+            background-color: var(--w3-green);
+            color: white;
+        }
+
+        .btn-signup:hover {
+            background-color: var(--w3-green-hover);
+        }
+
+        .btn-login {
+            background-color: var(--w3-light-green);
+            color: #000;
+            margin-left: -25px;
+            padding-left: 30px;
+            z-index: -1;
+        }
+
+        .btn-login:hover {
+            background-color: var(--w3-green);
+            color: white;
+        }
+
+        .sub-nav {
+            background-color: var(--w3-dark);
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            position: sticky;
+            top: 56px;
+            z-index: 999;
+        }
+
+        .sub-nav::-webkit-scrollbar {
+            height: 0px;
+        }
+
+        .sub-nav a {
+            color: #f1f1f1;
+            text-decoration: none;
+            padding: 8px 15px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: 0.2s;
+        }
+
+        .sub-nav a:hover {
+            background-color: #000;
+        }
+
+        .hero {
+            background-color: var(--w3-dark);
+            color: white;
+            text-align: center;
+            padding: 90px 20px 100px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 70px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: var(--w3-yellow);
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .hero-search {
+            max-width: 500px;
+            margin: 0 auto 30px;
+            display: flex;
+        }
+
+        .hero-search input {
+            flex: 1;
+            padding: 14px 25px;
+            font-size: 17px;
+            border: none;
+            border-radius: 25px 0 0 25px;
+            outline: none;
+        }
+
+        .hero-search button {
+            background-color: var(--w3-green);
+            color: white;
+            border: none;
+            padding: 0 30px;
+            font-size: 18px;
+            border-radius: 0 25px 25px 0;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .hero-search button:hover {
+            background-color: var(--w3-green-hover);
+        }
+
+        .hero a {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .hero a:hover {
+            color: var(--w3-yellow);
+        }
+
+        .wave-svg {
+            display: block;
+            width: 100%;
+            height: 70px;
+            background-color: var(--w3-light-green);
+        }
+
+        .lang-section {
+            padding: 60px 20px;
+        }
+
+        .lang-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .lang-info {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .lang-info h2 {
+            font-size: 80px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        .lang-info p {
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .btn-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .w3-btn {
+            width: 210px;
+            padding: 11px 20px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .btn-green { background-color: var(--w3-green); color: white; }
+        .btn-green:hover { background-color: var(--w3-green-hover); }
+
+        .btn-yellow { background-color: var(--w3-yellow); color: black; }
+        .btn-yellow:hover { background-color: var(--w3-yellow-hover); }
+
+        .btn-dark { background-color: var(--w3-dark); color: white; }
+        .btn-dark:hover { background-color: #000; }
+
+        .btn-pink { background-color: var(--w3-pink); color: black; }
+        .btn-pink:hover { background-color: #ffb3bc; }
+
+        .btn-white { background-color: #fff; color: black; }
+        .btn-white:hover { background-color: #f1f1f1; }
+
+        .example-card {
+            flex: 1.1;
+            min-width: 320px;
+            background-color: var(--w3-grey);
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.16);
+            color: #000;
+        }
+
+        .example-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .code-box {
+            background-color: #fff;
+            border-left: 4px solid var(--w3-green);
+            padding: 12px 16px;
+            font-family: Consolas, Menlo, "courier new", monospace;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 18px;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .tag-color { color: mediumblue; }
+        .tag-name { color: brown; }
+        .attr-name { color: red; }
+        .attr-val { color: mediumblue; }
+        .js-key { color: mediumblue; }
+        .js-str { color: brown; }
+
+        .bg-html { background-color: var(--w3-light-green); }
+        .bg-css { background-color: var(--w3-yellow); }
+        .bg-js { background-color: var(--w3-dark); color: white; }
+        .bg-python { background-color: var(--w3-light-grey); }
+        .bg-sql { background-color: var(--w3-blue); }
+
+        .grid-section {
+            background-color: var(--w3-dark);
+            padding: 70px 20px;
+        }
+
+        .grid-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+        }
+
+        .topic-card {
+            padding: 45px 30px;
+            border-radius: 5px;
+            text-align: center;
+            color: #000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .topic-card h2 {
+            font-size: 45px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .topic-card p {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #3a3a3a;
+        }
+
+        #tryit-modal {
             display: none;
             position: fixed;
-            top: 60px;
+            top: 0;
             left: 0;
             width: 100%;
-            height: calc(100vh - 60px);
-            background: white;
-            z-index: 999;
+            height: 100vh;
+            background-color: var(--w3-grey);
+            z-index: 2000;
             flex-direction: column;
         }
 
-        .editor-header {
-            background: #f1f1f1;
-            padding: 10px;
+        .tryit-header {
+            background-color: var(--w3-grey);
+            padding: 10px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .tryit-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-run-code {
+            background-color: var(--w3-green);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-run-code:hover {
+            background-color: var(--w3-green-hover);
+        }
+
+        .btn-close-editor {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .tryit-workspace {
+            display: flex;
+            flex: 1;
+            padding: 10px;
+            gap: 10px;
+            height: calc(100vh - 65px);
+        }
+
+        .editor-pane, .result-pane {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        }
+
+        .pane-label {
+            background: #f1f1f1;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #555;
             border-bottom: 1px solid #ddd;
         }
 
-        .editor-body {
-            display: flex;
+        #code-textarea {
             flex: 1;
-        }
-
-        textarea {
-            width: 50%;
-            height: 100%;
+            width: 100%;
             padding: 15px;
-            font-family: 'Courier New', Courier, monospace;
+            font-family: Consolas, Menlo, "courier new", monospace;
             font-size: 16px;
             border: none;
             outline: none;
             resize: none;
-            background-color: #fafafa;
+            line-height: 1.5;
         }
 
-        iframe {
-            width: 50%;
-            height: 100%;
+        #output-iframe {
+            flex: 1;
+            width: 100%;
             border: none;
-            background-color: white;
+            background: white;
         }
 
-        .btn-run {
-            background-color: #04AA6D;
-            color: white;
-            padding: 10px 25px;
-            border: none;
-            border-radius: 5px;
-            font-size: 17px;
-            cursor: pointer;
+        footer {
+            background-color: var(--w3-dark);
+            color: #ddd;
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 1px solid #444;
         }
 
-        .btn-close {
-            background-color: #f44336;
-            color: white;
-            padding: 5px 15px;
-            border: none;
-            border-radius: 3px;
-            cursor: pointer;
+        footer p {
+            max-width: 800px;
+            margin: 15px auto;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-search { display: none; }
+            .hero h1 { font-size: 45px; }
+            .lang-info h2 { font-size: 55px; }
+            .grid-container { grid-template-columns: 1fr; }
+            .tryit-workspace { flex-direction: column; }
         }
     </style>
 </head>
 <body>
 
-    <div class="topnav">
-        <a href="#" class="logo">W3Schools</a>
-        <a href="#">Tutorials</a>
-        <a href="#">Exercises</a>
-        <a href="#">Certificates</a>
-        <a href="#">Code Editor</a>
-    </div>
+    <header class="top-nav">
+        <div class="nav-left">
+            <a href="#" class="logo">W3<span>schools</span></a>
+            <nav class="nav-links">
+                <a href="#html-sec">Tutorials &#9662;</a>
+                <a href="#js-sec">Exercises &#9662;</a>
+                <a href="#grid-sec">Certificates &#9662;</a>
+                <a href="#sql-sec">Services &#9662;</a>
+            </nav>
+            <div class="nav-search">
+                <input type="text" id="top-search" placeholder="Search..." onkeyup="filterTopics(this.value)">
+            </div>
+        </div>
+        <div class="nav-right">
+            <button class="btn-pill btn-signup" onclick="openTryit('html')">Sign Up</button>
+            <button class="btn-pill btn-login" onclick="openTryit('html')">Log in</button>
+        </div>
+    </header>
 
-    <div class="container">
-        <h1 style="text-align: center; font-size: 36px;">Learn to Code</h1>
-        <p style="text-align: center; color: #666; margin-bottom: 40px;">With W3Schools, you can learn to code for free using interactive tutorials.</p>
+    <nav class="sub-nav">
+        <a href="#html-sec">HTML</a>
+        <a href="#css-sec">CSS</a>
+        <a href="#js-sec">JAVASCRIPT</a>
+        <a href="#sql-sec">SQL</a>
+        <a href="#python-sec">PYTHON</a>
+        <a href="#grid-sec">JAVA</a>
+        <a href="#grid-sec">PHP</a>
+        <a href="#grid-sec">HOW TO</a>
+        <a href="#grid-sec">W3.CSS</a>
+        <a href="#grid-sec">C</a>
+        <a href="#grid-sec">C++</a>
+        <a href="#grid-sec">C#</a>
+        <a href="#grid-sec">BOOTSTRAP</a>
+        <a href="#grid-sec">REACT</a>
+        <a href="#grid-sec">MYSQL</a>
+        <a href="#grid-sec">JQUERY</a>
+    </nav>
 
-        <div class="grid-wrapper">
-            <div class="card" onclick="openCheat('html')">
+    <section class="hero">
+        <h1>Learn to Code</h1>
+        <p>With the world's largest web developer site.</p>
+        <div class="hero-search">
+            <input type="text" id="hero-search-input" placeholder="Search our tutorials, e.g. HTML">
+            <button onclick="searchAction()">&#128269;</button>
+        </div>
+        <a href="#html-sec">Not Sure Where To Begin?</a>
+    </section>
+
+    <svg class="wave-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="M0,0 L110,0C35,150 35,0 0,100z" fill="#282A35"></path>
+    </svg>
+
+    <section id="html-sec" class="lang-section bg-html">
+        <div class="lang-container">
+            <div class="lang-info">
                 <h2>HTML</h2>
-                <p>The Language for Web Pages</p>
+                <p>The language for building web pages</p>
+                <div class="btn-stack">
+                    <button class="w3-btn btn-green" onclick="openTryit('html')">Learn HTML</button>
+                    <button class="w3-btn btn-yellow" onclick="openTryit('html')">Video Tutorial</button>
+                    <button class="w3-btn btn-dark" onclick="openTryit('html')">HTML Reference</button>
+                    <button class="w3-btn btn-pink" onclick="openTryit('html')">Get Certified</button>
+                </div>
             </div>
+            <div class="example-card">
+                <h3>HTML Example:</h3>
+                <div class="code-box"><span class="tag-color">&lt;</span><span class="tag-name">!DOCTYPE</span> <span class="attr-name">html</span><span class="tag-color">&gt;</span>
+<span class="tag-color">&lt;</span><span class="tag-name">html</span><span class="tag-color">&gt;</span>
+<span class="tag-color">&lt;</span><span class="tag-name">head</span><span class="tag-color">&gt;</span>
+<span class="tag-color">&lt;</span><span class="tag-name">title</span><span class="tag-color">&gt;</span>HTML Tutorial<span class="tag-color">&lt;</span><span class="tag-name">/title</span><span class="tag-color">&gt;</span>
+<span class="tag-color">&lt;</span><span class="tag-name">/head</span><span class="tag-color">&gt;</span>
+<span class="tag-color">&lt;</span><span class="tag-name">body</span><span class="tag-color">&gt;</span>
 
-            <div class="card" onclick="openCheat('css')">
+<span class="tag-color">&lt;</span><span class="tag-name">h1</span><span class="tag-color">&gt;</span>This is a heading<span class="tag-color">&lt;</span><span class="tag-name">/h1</span><span class="tag-color">&gt;</span>
+<span class="tag-color">&lt;</span><span class="tag-name">p</span><span class="tag-color">&gt;</span>This is a paragraph.<span class="tag-color">&lt;</span><span class="tag-name">/p</span><span class="tag-color">&gt;</span>
+
+<span class="tag-color">&lt;</span><span class="tag-name">/body</span><span class="tag-color">&gt;</span>
+<span class="tag-color">&lt;</span><span class="tag-name">/html</span><span class="tag-color">&gt;</span></div>
+                <button class="w3-btn btn-green" onclick="openTryit('html')">Try it Yourself</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="css-sec" class="lang-section bg-css">
+        <div class="lang-container">
+            <div class="lang-info">
                 <h2>CSS</h2>
-                <p>The Language for Styling Web Pages</p>
+                <p>The language for styling web pages</p>
+                <div class="btn-stack">
+                    <button class="w3-btn btn-green" onclick="openTryit('css')">Learn CSS</button>
+                    <button class="w3-btn btn-dark" onclick="openTryit('css')">CSS Reference</button>
+                    <button class="w3-btn btn-pink" onclick="openTryit('css')">Get Certified</button>
+                </div>
             </div>
+            <div class="example-card">
+                <h3>CSS Example:</h3>
+                <div class="code-box"><span class="tag-name">body</span> {
+  <span class="attr-name">background-color</span>: <span class="attr-val">lightblue</span>;
+}
 
-            <div class="card" onclick="openCheat('js')">
-                <h2>JavaScript</h2>
-                <p>The Programming Language for the Web</p>
+<span class="tag-name">h1</span> {
+  <span class="attr-name">color</span>: <span class="attr-val">white</span>;
+  <span class="attr-name">text-align</span>: <span class="attr-val">center</span>;
+}
+
+<span class="tag-name">p</span> {
+  <span class="attr-name">font-family</span>: <span class="attr-val">verdana</span>;
+}</div>
+                <button class="w3-btn btn-green" onclick="openTryit('css')">Try it Yourself</button>
             </div>
+        </div>
+    </section>
 
-            <div class="card" onclick="openCheat('sql')">
+    <section id="js-sec" class="lang-section bg-js">
+        <div class="lang-container">
+            <div class="lang-info">
+                <h2 style="font-size: 65px;">JavaScript</h2>
+                <p>The language for programming web pages</p>
+                <div class="btn-stack">
+                    <button class="w3-btn btn-green" onclick="openTryit('js')">Learn JavaScript</button>
+                    <button class="w3-btn btn-white" onclick="openTryit('js')">JavaScript Reference</button>
+                    <button class="w3-btn btn-pink" onclick="openTryit('js')">Get Certified</button>
+                </div>
+            </div>
+            <div class="example-card">
+                <h3>JavaScript Example:</h3>
+                <div class="code-box"><span class="tag-color">&lt;</span><span class="tag-name">button</span> <span class="attr-name">onclick</span>=<span class="attr-val">"myFunction()"</span><span class="tag-color">&gt;</span>Click Me!<span class="tag-color">&lt;</span><span class="tag-name">/button</span><span class="tag-color">&gt;</span>
+
+<span class="tag-color">&lt;</span><span class="tag-name">script</span><span class="tag-color">&gt;</span>
+<span class="js-key">function</span> myFunction() {
+  <span class="js-key">let</span> x = document.getElementById(<span class="js-str">"demo"</span>);
+  x.style.fontSize = <span class="js-str">"25px"</span>;
+  x.style.color = <span class="js-str">"red"</span>;
+}
+<span class="tag-color">&lt;</span><span class="tag-name">/script</span><span class="tag-color">&gt;</span></div>
+                <button class="w3-btn btn-green" onclick="openTryit('js')">Try it Yourself</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="python-sec" class="lang-section bg-python">
+        <div class="lang-container">
+            <div class="lang-info">
+                <h2>Python</h2>
+                <p>A popular programming language</p>
+                <div class="btn-stack">
+                    <button class="w3-btn btn-green" onclick="openTryit('python')">Learn Python</button>
+                    <button class="w3-btn btn-dark" onclick="openTryit('python')">Python Reference</button>
+                    <button class="w3-btn btn-pink" onclick="openTryit('python')">Get Certified</button>
+                </div>
+            </div>
+            <div class="example-card">
+                <h3>Python Example:</h3>
+                <div class="code-box"><span class="js-key">if</span> 5 > 2:
+  print(<span class="js-str">"Five is greater than two!"</span>)</div>
+                <button class="w3-btn btn-green" onclick="openTryit('python')">Try it Yourself</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="sql-sec" class="lang-section bg-sql">
+        <div class="lang-container">
+            <div class="lang-info">
                 <h2>SQL</h2>
-                <p>Structured Query Language</p>
+                <p>A language for accessing databases</p>
+                <div class="btn-stack">
+                    <button class="w3-btn btn-green" onclick="openTryit('sql')">Learn SQL</button>
+                    <button class="w3-btn btn-dark" onclick="openTryit('sql')">SQL Reference</button>
+                    <button class="w3-btn btn-pink" onclick="openTryit('sql')">Get Certified</button>
+                </div>
+            </div>
+            <div class="example-card">
+                <h3>SQL Example:</h3>
+                <div class="code-box"><span class="js-key">SELECT</span> * <span class="js-key">FROM</span> Customers
+<span class="js-key">WHERE</span> Country=<span class="js-str">'Mexico'</span>;</div>
+                <button class="w3-btn btn-green" onclick="openTryit('sql')">Try it Yourself</button>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div id="cheat-editor-container">
-        <div class="editor-header">
-            <span id="editor-title" style="font-weight: bold; font-size: 18px;">Editor</span>
-            <div>
-                <button class="btn-run" onclick="runCode()">Run</button>
-                <button class="btn-close" onclick="closeEditor()">Close</button>
+    <section id="grid-sec" class="grid-section">
+        <div class="grid-container">
+            <div class="topic-card" style="background-color: #FFC0C7;">
+                <h2>PHP</h2>
+                <p>A web server programming language</p>
+                <button class="w3-btn btn-dark" onclick="openTryit('php')">Learn PHP</button>
+            </div>
+            <div class="topic-card" style="background-color: #FFF4A3;">
+                <h2>jQuery</h2>
+                <p>A JS library for developing web pages</p>
+                <button class="w3-btn btn-dark" onclick="openTryit('js')">Learn jQuery</button>
+            </div>
+            <div class="topic-card" style="background-color: #F3ECEA;">
+                <h2>Java</h2>
+                <p>A programming language</p>
+                <button class="w3-btn btn-dark" onclick="openTryit('java')">Learn Java</button>
+            </div>
+            <div class="topic-card" style="background-color: #D9EEE1;">
+                <h2>C++</h2>
+                <p>A programming language</p>
+                <button class="w3-btn btn-dark" onclick="openTryit('cpp')">Learn C++</button>
+            </div>
+            <div class="topic-card" style="background-color: #96D4D4;">
+                <h2>W3.CSS</h2>
+                <p>A CSS framework for faster and better responsive web pages</p>
+                <button class="w3-btn btn-dark" onclick="openTryit('css')">Learn W3.CSS</button>
+            </div>
+            <div class="topic-card" style="background-color: #E7E9EB;">
+                <h2>Bootstrap</h2>
+                <p>A CSS framework for designing better web pages</p>
+                <button class="w3-btn btn-dark" onclick="openTryit('html')">Learn Bootstrap</button>
             </div>
         </div>
-        <div class="editor-body">
-            <textarea id="code-input" spellcheck="false"></textarea>
-            <iframe id="result-frame"></iframe>
+    </section>
+
+    <footer>
+        <div style="font-size: 24px; font-weight: 900; color: var(--w3-green); margin-bottom: 15px;">W3Schools</div>
+        <p>W3Schools is optimized for learning and training. Examples might be simplified to improve reading and learning. Tutorials, references, and examples are constantly reviewed to avoid errors, but we cannot warrant full correctness of all content.</p>
+        <p>&copy; 1999-2026 by Refsnes Data. All Rights Reserved.</p>
+    </footer>
+
+    <div id="tryit-modal">
+        <div class="tryit-header">
+            <div class="tryit-controls">
+                <span style="font-weight: 900; font-size: 22px; color: var(--w3-green);">W3Schools</span>
+                <span id="editor-lang-badge" style="background: #282A35; color: white; padding: 4px 12px; border-radius: 4px; font-weight: 600;">HTML Editor</span>
+                <button class="btn-run-code" onclick="runEditorCode()">Run &#10095;</button>
+            </div>
+            <button class="btn-close-editor" onclick="closeTryit()">&#10006; Close</button>
+        </div>
+        <div class="tryit-workspace">
+            <div class="editor-pane">
+                <div class="pane-label">Source Code:</div>
+                <textarea id="code-textarea" spellcheck="false"></textarea>
+            </div>
+            <div class="result-pane">
+                <div class="pane-label">Result:</div>
+                <iframe id="output-iframe"></iframe>
+            </div>
         </div>
     </div>
 
     <script>
-        const cheatData = {
-            'html': '<html>\n<body>\n\n<h1>Hello World!</h1>\n<p>This is your HTML code.</p>\n\n</body>\n</html>',
-            'css': 'body {\n  background-color: lightblue;\n}\nh1 {\n  color: red;\n}',
-            'js': 'console.log("Hello from JS!");\nalert("You cheated successfully!");',
-            'sql': '-- SQL Code\nSELECT * FROM Students WHERE Grade = "A";'
+        const codeTemplates = {
+            'html': `<!DOCTYPE html>\n<html>\n<head>\n<title>Page Title</title>\n</head>\n<body>\n\n<h1>This is a Heading</h1>\n<p>This is a paragraph.</p>\n\n</body>\n</html>`,
+            'css': `<!DOCTYPE html>\n<html>\n<head>\n<style>\nbody {\n  background-color: lightblue;\n}\nh1 {\n  color: white;\n  text-align: center;\n}\np {\n  font-family: verdana;\n  font-size: 20px;\n}\n</style>\n</head>\n<body>\n\n<h1>My First CSS Example</h1>\n<p>This is a paragraph.</p>\n\n</body>\n</html>`,
+            'js': `<!DOCTYPE html>\n<html>\n<body>\n\n<h2>My First JavaScript</h2>\n<p id="demo">JavaScript can change HTML content.</p>\n\n<button type="button" onclick="myFunction()">Click Me!</button>\n\n<script>\nfunction myFunction() {\n  let x = document.getElementById("demo");\n  x.style.fontSize = "25px";\n  x.style.color = "red";\n  x.innerHTML = "Hello JavaScript!";\n}\n<\/script>\n\n</body>\n</html>`,
+            'python': `<div style="font-family: monospace; padding: 20px; background: #1e1e1e; color: #00ff00; height: 100%;">\n  <h3>Python 3.11 Terminal Output:</h3>\n  <p>>>> if 5 > 2:<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Five is greater than two!")</p>\n  <hr style="border-color: #444;">\n  <p style="color: white; font-size: 18px;">Five is greater than two!</p>\n</div>`,
+            'sql': `<div style="font-family: Arial, sans-serif; padding: 20px;">\n  <h3>Query Result: SELECT * FROM Customers WHERE Country='Mexico';</h3>\n  <table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%; text-align: left;">\n    <tr style="background-color: #04AA6D; color: white;">\n      <th>CustomerID</th><th>CustomerName</th><th>ContactName</th><th>Country</th>\n    </tr>\n    <tr><td>2</td><td>Ana Trujillo Emparedados</td><td>Ana Trujillo</td><td>Mexico</td></tr>\n    <tr style="background-color: #f2f2f2;"><td>3</td><td>Antonio Moreno Taquería</td><td>Antonio Moreno</td><td>Mexico</td></tr>\n  </table>\n</div>`,
+            'php': `<!DOCTYPE html>\n<html>\n<body>\n\n<h1>My first PHP page</h1>\n<p>Hello World! (Rendered from PHP)</p>\n\n</body>\n</html>`,
+            'java': `<div style="font-family: monospace; padding: 20px; background: #1e1e1e; color: #fff; height: 100%;">\n  <p style="color: #aaa;">$ javac Main.java && java Main</p>\n  <p style="font-size: 18px;">Hello World from Java!</p>\n</div>`,
+            'cpp': `<div style="font-family: monospace; padding: 20px; background: #1e1e1e; color: #fff; height: 100%;">\n  <p style="color: #aaa;">$ g++ main.cpp -o main && ./main</p>\n  <p style="font-size: 18px;">Hello World from C++!</p>\n</div>`
         };
 
-        function openCheat(type) {
-            const container = document.getElementById('cheat-editor-container');
-            const codeInput = document.getElementById('code-input');
-            const title = document.getElementById('editor-title');
-            
-            container.style.display = 'flex';
-            title.innerText = type.toUpperCase() + " Editor";
-            codeInput.value = cheatData[type];
-            runCode(); 
+        function openTryit(lang) {
+            const modal = document.getElementById('tryit-modal');
+            const textarea = document.getElementById('code-textarea');
+            const badge = document.getElementById('editor-lang-badge');
+
+            modal.style.display = 'flex';
+            badge.innerText = lang.toUpperCase() + ' Tryit Editor';
+            textarea.value = codeTemplates[lang] || codeTemplates['html'];
+            runEditorCode();
         }
 
-        function closeEditor() {
-            document.getElementById('cheat-editor-container').style.display = 'none';
+        function closeTryit() {
+            document.getElementById('tryit-modal').style.display = 'none';
         }
 
-        function runCode() {
-            const code = document.getElementById('code-input').value;
-            const iframe = document.getElementById('result-frame');
+        function runEditorCode() {
+            const code = document.getElementById('code-textarea').value;
+            const iframe = document.getElementById('output-iframe');
             const doc = iframe.contentDocument || iframe.contentWindow.document;
-            
+
             doc.open();
             doc.write(code);
             doc.close();
         }
+
+        function searchAction() {
+            const query = document.getElementById('hero-search-input').value.toLowerCase().trim();
+            if (query.includes('html')) location.href = '#html-sec';
+            else if (query.includes('css')) location.href = '#css-sec';
+            else if (query.includes('js') || query.includes('javascript')) location.href = '#js-sec';
+            else if (query.includes('py')) location.href = '#python-sec';
+            else if (query.includes('sql')) location.href = '#sql-sec';
+            else location.href = '#grid-sec';
+        }
+
+        document.getElementById('hero-search-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                searchAction();
+            }
+        });
     </script>
 
 </body>

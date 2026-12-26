@@ -647,6 +647,17 @@
             color: #000;
         }
 
+        /* ألوان تمييز الأكواد (Syntax Highlighting) بأسلوب W3Schools */
+        .hl-tag { color: #0000cc; }
+        .hl-tagname { color: #a52a2a; }
+        .hl-attr { color: #ff0000; }
+        .hl-str { color: #0000ff; }
+        .hl-php-tag { color: #ff0000; font-weight: 600; }
+        .hl-kw { color: #0000cc; font-weight: 600; }
+        .hl-var { color: #008080; }
+        .hl-num { color: #b80000; }
+        .hl-comm { color: #008000; font-style: italic; }
+
         .btn-tryit {
             background-color: var(--w3-green);
             color: #fff;
@@ -1712,6 +1723,50 @@ int main() {
         let currentLang = 'html';
         let currentTopicIndex = 0;
 
+        // دالة تلوين الأكواد تلقائياً بأسلوب W3Schools
+        function syntaxHighlight(rawCode, lang) {
+            let escaped = rawCode
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+
+            if (lang === 'sql') {
+                return escaped
+                    .replace(/('[^']*')/g, '<span class="hl-str">$1</span>')
+                    .replace(/\b(CREATE|DATABASE|IF|NOT|EXISTS|CHARACTER|SET|COLLATE|USE|TABLE|PRIMARY|KEY|VARCHAR|DECIMAL|TEXT|NULL|INSERT|INTO|VALUES)\b/g, '<span class="hl-kw">$1</span>')
+                    .replace(/\b(\d+(\.\d+)?)\b/g, '<span class="hl-num">$1</span>');
+            }
+
+            if (lang === 'python' || lang === 'java' || lang === 'cpp') {
+                return escaped
+                    .replace(/("[^"]*")/g, '<span class="hl-str">$1</span>')
+                    .replace(/\b(if|else|print|public|class|static|void|main|String|int|return|using|namespace|std|cout)\b/g, '<span class="hl-kw">$1</span>')
+                    .replace(/\b(\d+)\b/g, '<span class="hl-num">$1</span>');
+            }
+
+            // تلوين PHP و HTML معاً
+            return escaped.replace(/(&lt;\?php[\s\S]*?\?&gt;)|(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?[a-zA-Z0-9!-]+(?:\s+[^&gt;]*?)?\/?&gt;)/g, function(match, phpBlock, commentBlock, htmlTag) {
+                if (phpBlock) {
+                    return phpBlock
+                        .replace(/(&lt;\?php|\?&gt;)/g, '<span class="hl-php-tag">$1</span>')
+                        .replace(/("[^"]*"|'[^']*')/g, '<span class="hl-str">$1</span>')
+                        .replace(/(\$[a-zA-Z_][a-zA-Z0-9_]*)/g, '<span class="hl-var">$1</span>')
+                        .replace(/\b(include|if|else|while|echo|isset|empty|die|mysqli_real_escape_string|mysqli_query|mysqli_fetch_assoc|mysqli_error|mysqli_connect|mysqli_connect_error|mysqli_set_charset)\b/g, '<span class="hl-kw">$1</span>')
+                        .replace(/\b(\d+)\b/g, '<span class="hl-num">$1</span>');
+                }
+                if (commentBlock) {
+                    return `<span class="hl-comm">${commentBlock}</span>`;
+                }
+                if (htmlTag) {
+                    return htmlTag.replace(/^(&lt;\/?)([a-zA-Z0-9!-]+)([\s\S]*?)(\/?&gt;)$/, function(_, open, tagName, attrs, close) {
+                        let styledAttrs = attrs.replace(/([a-zA-Z-]+)(=)("[^"]*"|'[^']*')/g, '<span class="hl-attr">$1</span>$2<span class="hl-str">$3</span>');
+                        return `<span class="hl-tag">${open}</span><span class="hl-tagname">${tagName}</span>${styledAttrs}<span class="hl-tag">${close}</span>`;
+                    });
+                }
+                return match;
+            });
+        }
+
         function renderSidebar() {
             const sidebar = document.getElementById('sidebar-menu');
             const langObj = tutorialsData[currentLang] || tutorialsData['html'];
@@ -1746,7 +1801,8 @@ int main() {
             document.getElementById('intro-content').innerHTML = introHtml;
 
             document.getElementById('example-desc').innerText = topic.desc;
-            document.getElementById('code-preview').textContent = myLanguageCodes[currentLang] || myLanguageCodes['html'];
+            const rawCode = myLanguageCodes[currentLang] || myLanguageCodes['html'];
+            document.getElementById('code-preview').innerHTML = syntaxHighlight(rawCode, currentLang);
         }
 
         function switchLang(lang, el) {

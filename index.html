@@ -644,6 +644,7 @@
             margin-bottom: 16px;
             white-space: pre-wrap;
             overflow-x: auto;
+            color: #000;
         }
 
         .btn-tryit {
@@ -846,13 +847,6 @@
             background: #fff;
         }
 
-        .tag { color: mediumblue; }
-        .tagname { color: brown; }
-        .attr { color: red; }
-        .val { color: mediumblue; }
-        .kw { color: mediumblue; }
-        .str { color: brown; }
-
         @media (max-width: 1100px) {
             .right-sidebar, .intro-right { display: none; }
         }
@@ -905,6 +899,11 @@
 
     <nav class="sub-navbar" id="lang-tabs">
         <a class="active-lang" onclick="switchLang('html', this)">HTML</a>
+        <a onclick="switchLang('indexphp', this)">INDEX.PHP</a>
+        <a onclick="switchLang('roomsphp', this)">ROOMS.PHP</a>
+        <a onclick="switchLang('diningphp', this)">DINING.PHP</a>
+        <a onclick="switchLang('faqsphp', this)">FAQS.PHP</a>
+        <a onclick="switchLang('contactphp', this)">CONTACT.PHP</a>
         <a onclick="switchLang('css', this)">CSS</a>
         <a onclick="switchLang('js', this)">JAVASCRIPT</a>
         <a onclick="switchLang('sql', this)">SQL</a>
@@ -1059,9 +1058,428 @@
     </div>
 
     <script>
-        const htmlDefaultExample = {
-            highlighted: `<span class="tag">&lt;</span><span class="tagname">!DOCTYPE</span> <span class="attr">html</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">html</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">head</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">title</span><span class="tag">&gt;</span>Page Title<span class="tag">&lt;</span><span class="tagname">/title</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">/head</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">body</span><span class="tag">&gt;</span>\n\n<span class="tag">&lt;</span><span class="tagname">h1</span><span class="tag">&gt;</span>This is a Heading<span class="tag">&lt;</span><span class="tagname">/h1</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">p</span><span class="tag">&gt;</span>This is a paragraph.<span class="tag">&lt;</span><span class="tagname">/p</span><span class="tag">&gt;</span>\n\n<span class="tag">&lt;</span><span class="tagname">/body</span><span class="tag">&gt;</span>\n<span class="tag">&lt;</span><span class="tagname">/html</span><span class="tag">&gt;</span>`,
-            raw: `<!DOCTYPE html>\n<html>\n<head>\n<title>Page Title</title>\n</head>\n<body>\n\n<h1>This is a Heading</h1>\n<p>This is a paragraph.</p>\n\n</body>\n</html>`
+        const myLanguageCodes = {
+            html: `<!DOCTYPE html>
+<html>
+<head>
+<title>Page Title</title>
+</head>
+<body>
+
+<h1>This is a Heading</h1>
+<p>This is a paragraph.</p>
+
+</body>
+</html>`,
+
+            indexphp: `<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <title>Al Waha Hotel - Home</title> 
+    <style> 
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f9; color: #333; } 
+        header { background-color: #1e3d59; color: white; padding: 20px; text-align: center; } 
+        nav { background-color: #ff6e40; padding: 12px; text-align: center; } 
+        nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; } 
+        nav a:hover { text-decoration: underline; } 
+        .container { max-width: 1000px; margin: 20px auto; padding: 20px; background: white; border-radius: 8px; text-align: center; } 
+        .hero-img { width: 60%; height: 220px; object-fit: cover; border-radius: 8px; display: block; margin: 0 auto 15px; } 
+        .services-section { margin-top: 30px; padding-top: 15px; border-top: 1px solid #eee; } 
+        .services-section h2 { color: #1e3d59; margin-bottom: 15px; } 
+        .services-links a { color: #0000EE; text-decoration: underline; margin: 0 15px; font-size: 16px; } 
+        .services-links a:hover { color: #ff6e40; } 
+        footer { background-color: #1e3d59; color: white; text-align: center; padding: 15px; margin-top: 30px; } 
+        .social-links a { color: #ffc13b; margin: 0 10px; text-decoration: none; } 
+    </style> 
+</head> 
+<body> 
+
+    <header> 
+        <img src="pic1.png" alt="Al Waha Logo" style="height: 80px; margin-bottom: 10px;"> 
+        <h1>Al Waha Hotel</h1> 
+        <p>Experience Luxury, Comfort, and Authentic Hospitality</p> 
+    </header> 
+
+    <nav> 
+        <a href="index.php">Home</a> 
+        <a href="rooms.php">Room Information & Booking</a> 
+        <a href="dining.php">Restaurant & Dining</a> 
+        <a href="faqs.php">FAQs</a> 
+        <a href="contact.php">Contact Details</a> 
+    </nav> 
+
+    <div class="container"> 
+        <img src="hotel.jpg" alt="Al Waha Hotel" class="hero-img"> 
+        <h2>Welcome to Al Waha Hotel</h2> 
+        <p>Located in the heart of the city, Al Waha Hotel offers world-class accommodations, fine dining, and exceptional service tailored to make your stay unforgettable.</p> 
+
+        <div class="services-section"> 
+            <h2>Our Services</h2> 
+            <div class="services-links"> 
+                <a href="rooms.php">Room Information</a> 
+                <a href="faqs.php">FAQs</a> 
+                <a href="contact.php">Hotel Contact Details</a> 
+                <a href="dining.php">Restaurant and Dining</a> 
+            </div> 
+        </div> 
+    </div> 
+
+    <footer> 
+        <p>Follow Us:</p> 
+        <div class="social-links"> 
+            <a href="https://instagram.com" target="_blank">Instagram</a> | 
+            <a href="https://x.com" target="_blank">X (Twitter)</a> | 
+            <a href="https://facebook.com" target="_blank">Facebook</a> 
+        </div> 
+        <p>&copy; 2026 Al Waha Hotel. All Rights Reserved.</p> 
+    </footer> 
+
+</body> 
+</html>`,
+
+            roomsphp: `<?php 
+include 'db.php'; 
+$message = ""; 
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") { 
+    $fullname = mysqli_real_escape_string($conn, $_POST['fullname']); 
+    $email = mysqli_real_escape_string($conn, $_POST['email']); 
+    $room = mysqli_real_escape_string($conn, $_POST['room']); 
+    $booking_date = mysqli_real_escape_string($conn, $_POST['booking_date']); 
+
+    $result_count = mysqli_query($conn, "SELECT COUNT(*) AS total FROM customers"); 
+    $row_count = mysqli_fetch_assoc($result_count); 
+    $next_num = 101 + $row_count['total']; 
+    $customer_no = "C" . $next_num; 
+
+    $sql_insert = "INSERT INTO customers (CustomerNo, FullName, Email, Room, BookingDate)  
+                   VALUES ('$customer_no', '$fullname', '$email', '$room', '$booking_date')"; 
+
+    if (mysqli_query($conn, $sql_insert)) { 
+        $message = "<div class='success'>Booking Confirmed! Your Customer ID is <strong>$customer_no</strong>.</div>"; 
+    } else { 
+        $message = "<div class='error'>Error: " . mysqli_error($conn) . "</div>"; 
+    } 
+} 
+
+$sql_cards = "SELECT * FROM rooms GROUP BY RoomCategory"; 
+$result_cards = mysqli_query($conn, $sql_cards); 
+
+$sql_table = "SELECT * FROM rooms ORDER BY RoomCode ASC"; 
+$result_table = mysqli_query($conn, $sql_table); 
+?> 
+
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <title>Al Waha Hotel - Rooms & Booking</title> 
+    <style> 
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f9; color: #333; } 
+        header { background-color: #1e3d59; color: white; padding: 20px; text-align: center; } 
+        .back-link { display: inline-block; margin: 15px 20px; padding: 10px 15px; background: #ff6e40; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; } 
+        .container { max-width: 1000px; margin: 10px auto; padding: 20px; background: white; border-radius: 8px; } 
+        .rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px; } 
+        .room-card { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; background: #fafafa; } 
+        .room-card img { width: 100%; height: 180px; object-fit: cover; } 
+        .room-info { padding: 15px; } 
+        .price { color: #ff6e40; font-size: 18px; font-weight: bold; } 
+        .rooms-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; text-align: left; } 
+        .rooms-table th, .rooms-table td { padding: 12px 15px; border: 1px solid #ddd; } 
+        .rooms-table th { background-color: #1e3d59; color: white; } 
+        .rooms-table tr:nth-child(even) { background-color: #f9f9f9; } 
+        .rooms-table tr:hover { background-color: #f1f1f1; } 
+        .booking-box { background: #eef2f5; padding: 25px; border-radius: 8px; } 
+        .booking-box input, .booking-box select { width: 100%; padding: 10px; margin: 8px 0 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; } 
+        .booking-box button { background: #1e3d59; color: white; padding: 12px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; width: 100%; } 
+        .booking-box button:hover { background: #162d42; } 
+        .success { background: #d4edda; color: #155724; padding: 15px; border-radius: 5px; margin-bottom: 20px; } 
+        .error { background: #f8d7da; color: #721c24; padding: 15px; border-radius: 5px; margin-bottom: 20px; } 
+    </style> 
+</head> 
+<body> 
+
+    <header> 
+        <h1>Al Waha Hotel - Rooms & Suites</h1> 
+    </header> 
+
+    <a href="index.php" class="back-link">&larr; Back to Homepage</a> 
+
+    <div class="container"> 
+        <h2>Room Categories</h2> 
+        <div class="rooms-grid"> 
+            <?php 
+            $room_details = [ 
+                'Standard' => ['img' => 'standard.jpg', 'desc' => 'Cozy and modern room equipped with a queen bed, smart TV, and city view.'], 
+                'Deluxe' => ['img' => 'deluxe.jpg', 'desc' => 'Spacious luxury room with king-size bed, seating area, and premium amenities.'], 
+                'Family Suite' => ['img' => 'family.jpg', 'desc' => 'Two-bedroom suite with a private living room, ideal for families.'] 
+            ]; 
+
+            while ($row = mysqli_fetch_assoc($result_cards)) { 
+                $cat = $row['RoomCategory']; 
+                $img = isset($room_details[$cat]) ? $room_details[$cat]['img'] : 'standard.jpg'; 
+                $desc = !empty($row['Description']) ? $row['Description'] : (isset($room_details[$cat]) ? $room_details[$cat]['desc'] : 'Comfortable hotel room.'); 
+                 
+                echo "<div class='room-card'>"; 
+                echo "<img src='$img' alt='$cat'>"; 
+                echo "<div class='room-info'>"; 
+                echo "<h3>{$cat}</h3>"; 
+                echo "<p>$desc</p>"; 
+                echo "<p class='price'>Starting from {$row['PricePerNight']} SAR / Night</p>"; 
+                echo "</div></div>"; 
+            } 
+            ?> 
+        </div> 
+
+        <h2>Rooms & Rates Table</h2> 
+        <table class="rooms-table"> 
+            <thead> 
+                <tr> 
+                    <th>RoomCode</th> 
+                    <th>RoomCategory</th> 
+                    <th>PricePerNight</th> 
+                </tr> 
+            </thead> 
+            <tbody> 
+                <?php 
+                while ($t_row = mysqli_fetch_assoc($result_table)) { 
+                    echo "<tr>"; 
+                    echo "<td>{$t_row['RoomCode']}</td>"; 
+                    echo "<td>{$t_row['RoomCategory']}</td>"; 
+                    echo "<td>{$t_row['PricePerNight']} SAR</td>"; 
+                    echo "</tr>"; 
+                } 
+                ?> 
+            </tbody> 
+        </table> 
+
+        <div class="booking-box"> 
+            <h2>Guest Booking Area</h2> 
+            <?php echo $message; ?> 
+            <form method="POST" action="rooms.php"> 
+                <label>Full Name:</label> 
+                <input type="text" name="fullname" placeholder="Enter your full name" required> 
+
+                <label>Email Address:</label> 
+                <input type="email" name="email" placeholder="example@mail.com" required> 
+
+                <label>Select Room Type:</label> 
+                <select name="room" required> 
+                    <option value="Standard">Standard</option> 
+                    <option value="Deluxe">Deluxe</option> 
+                    <option value="Family Suite">Family Suite</option> 
+                </select> 
+
+                <label>Check-in Date:</label> 
+                <input type="date" name="booking_date" required> 
+
+                <button type="submit">Book Now</button> 
+            </form> 
+        </div> 
+    </div> 
+
+</body> 
+</html>`,
+
+            diningphp: `<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <title>Al Waha Hotel - Restaurant & Dining</title> 
+    <style> 
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f9; color: #333; } 
+        header { background-color: #1e3d59; color: white; padding: 20px; text-align: center; } 
+        .back-link { display: inline-block; margin: 15px 20px; padding: 10px 15px; background: #ff6e40; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; } 
+        .container { max-width: 900px; margin: 10px auto; padding: 30px; background: white; border-radius: 8px; line-height: 1.8; } 
+    </style> 
+</head> 
+<body> 
+
+    <header> 
+        <h1>Al Waha Hotel - Restaurant & Dining</h1> 
+    </header> 
+
+    <a href="index.php" class="back-link">&larr; Back to Homepage</a> 
+
+    <div class="container"> 
+        <h2>Restaurant & Dining</h2> 
+        <p>Enjoy international cuisine and traditional dishes prepared by top chefs at <strong>Al Waha Oasis Restaurant</strong>, open daily from <strong>6:30 AM to 11:30 PM</strong>.</p> 
+    </div> 
+
+</body> 
+</html>`,
+
+            faqsphp: `<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <title>Al Waha Hotel - FAQs</title> 
+    <style> 
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f9; color: #333; } 
+        header { background-color: #1e3d59; color: white; padding: 20px; text-align: center; } 
+        .back-link { display: inline-block; margin: 15px 20px; padding: 10px 15px; background: #ff6e40; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; } 
+        .container { max-width: 900px; margin: 10px auto; padding: 30px; background: white; border-radius: 8px; line-height: 1.8; } 
+        .faq-item { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee; } 
+    </style> 
+</head> 
+<body> 
+
+    <header> 
+        <h1>Al Waha Hotel - Frequently Asked Questions</h1> 
+    </header> 
+
+    <a href="index.php" class="back-link">&larr; Back to Homepage</a> 
+
+    <div class="container"> 
+        <h2>Frequently Asked Questions (FAQs)</h2> 
+         
+        <div class="faq-item"> 
+            <p><strong>Q: What are the check-in and check-out times?</strong><br> 
+            A: Check-in is at 3:00 PM and check-out is at 12:00 PM.</p> 
+        </div> 
+
+        <div class="faq-item"> 
+            <p><strong>Q: Is free Wi-Fi and parking available?</strong><br> 
+            A: Yes, complimentary high-speed Wi-Fi and valet parking are included for all guests.</p> 
+        </div> 
+    </div> 
+
+</body> 
+</html>`,
+
+            contactphp: `<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <title>Al Waha Hotel - Contact Details</title> 
+    <style> 
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f9; color: #333; } 
+        header { background-color: #1e3d59; color: white; padding: 20px; text-align: center; } 
+        .back-link { display: inline-block; margin: 15px 20px; padding: 10px 15px; background: #ff6e40; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; } 
+        .container { max-width: 900px; margin: 10px auto; padding: 30px; background: white; border-radius: 8px; line-height: 2; } 
+    </style> 
+</head> 
+<body> 
+
+    <header> 
+        <h1>Al Waha Hotel - Contact Details</h1> 
+    </header> 
+
+    <a href="index.php" class="back-link">&larr; Back to Homepage</a> 
+
+    <div class="container"> 
+        <h2>Hotel Contact Details</h2> 
+        <p><strong>Address:</strong> King Fahd Road, Al Khobar, Saudi Arabia</p> 
+        <p><strong>Phone:</strong> +966 13 000 0000</p> 
+        <p><strong>Email:</strong> info@alwahahotel.com</p> 
+    </div> 
+
+</body> 
+</html>`,
+
+            css: `<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  background-color: lightblue;
+}
+h1 {
+  color: white;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<h1>My First CSS Example</h1>
+<p>This is a paragraph.</p>
+
+</body>
+</html>`,
+
+            js: `<!DOCTYPE html>
+<html>
+<body>
+
+<h2>My First JavaScript</h2>
+<button type="button" onclick="document.getElementById('demo').innerHTML = Date()">
+Click me to display Date and Time.</button>
+<p id="demo"></p>
+
+</body>
+</html>`,
+
+            sql: `CREATE DATABASE IF NOT EXISTS hotel_db  
+CHARACTER SET utf8mb4  
+COLLATE utf8mb4_unicode_ci; 
+
+USE hotel_db; 
+
+CREATE TABLE rooms ( 
+    RoomCode VARCHAR(10) PRIMARY KEY, 
+    RoomCategory VARCHAR(50) NOT NULL, 
+    PricePerNight DECIMAL(10, 2) NOT NULL, 
+    Description TEXT, 
+    ImageURL VARCHAR(255) 
+); 
+
+CREATE TABLE customers ( 
+    CustomerNo VARCHAR(10) PRIMARY KEY, 
+    FullName VARCHAR(100) NOT NULL, 
+    Email VARCHAR(150) NOT NULL, 
+    Room VARCHAR(50) NOT NULL, 
+    BookingDate DATE NOT NULL 
+); 
+
+INSERT INTO rooms (RoomCode, RoomCategory, PricePerNight) VALUES 
+('R201', 'Standard', 350.00), 
+('R202', 'Standard', 420.00), 
+('R305', 'Deluxe', 600.00), 
+('R306', 'Deluxe', 600.00), 
+('R410', 'Family Suite', 950.00), 
+('R411', 'Family Suite', 1100.00); 
+
+INSERT INTO customers (CustomerNo, FullName, Email, Room, BookingDate) VALUES 
+('C101', 'Noura Alharbi', 'noura.h@mail.com', 'Suite', '2027-01-08'), 
+('C102', 'Faisal Alotaibi', 'faisal.o@mail.com', 'Standard', '2026-12-29'), 
+('C103', 'Lina Haddad', 'lina.haddad@mail.com', 'Family', '2027-02-14'), 
+('C104', 'Omar Khan', 'omar.khan@mail.com', 'Deluxe', '2027-01-23'), 
+('C105', 'Reem Alshehri', 'reem.s@mail.com', 'Standard', '2027-03-05'), 
+('C106', 'Yousef Mansour', 'yousef.m@mail.com', 'Family', '2027-01-16');`,
+
+            python: `if 5 > 2:
+  print("Five is greater than two!")`,
+
+            java: `public class Main {
+  public static void main(String[] args) {
+    System.out.println("Hello World");
+  }
+}`,
+
+            php: `<?php 
+$host = "127.0.0.1"; 
+$user = "root"; 
+$pass = ""; 
+$dbname = "hotel_db"; 
+$port = 3307; 
+
+$conn = mysqli_connect($host, $user, $pass, $dbname, $port); 
+
+if (!$conn) { 
+    die("Connection failed: " . mysqli_connect_error()); 
+} 
+mysqli_set_charset($conn, "utf8mb4"); 
+?>`,
+
+            cpp: `#include <iostream>
+using namespace std;
+
+int main() {
+  cout << "Hello World!";
+  return 0;
+}`
         };
 
         const htmlTopicsList = [
@@ -1124,10 +1542,73 @@
                         "With HTML you can create your own Website.",
                         "HTML is easy to learn - You will enjoy it!"
                     ],
-                    desc: "With our \"Try it Yourself\" editor, you can edit the HTML code and view the result in the browser:",
-                    highlighted: htmlDefaultExample.highlighted,
-                    raw: htmlDefaultExample.raw
+                    desc: "With our \"Try it Yourself\" editor, you can edit the HTML code and view the result in the browser:"
                 }))
+            },
+            indexphp: {
+                heading: "INDEX.PHP",
+                badge: "PHP",
+                cardTitle: "Al Waha Hotel - Home",
+                topics: [
+                    {
+                        name: "index.php",
+                        title: "index.php - Home Page",
+                        intro: ["Main landing page for Al Waha Hotel website."],
+                        desc: "Source code for index.php:"
+                    }
+                ]
+            },
+            roomsphp: {
+                heading: "ROOMS.PHP",
+                badge: "PHP",
+                cardTitle: "Rooms & Booking",
+                topics: [
+                    {
+                        name: "rooms.php",
+                        title: "rooms.php - Rooms & Booking",
+                        intro: ["Room categories, rates table, and guest booking form connected to MySQL."],
+                        desc: "Source code for rooms.php:"
+                    }
+                ]
+            },
+            diningphp: {
+                heading: "DINING.PHP",
+                badge: "PHP",
+                cardTitle: "Restaurant & Dining",
+                topics: [
+                    {
+                        name: "dining.php",
+                        title: "dining.php - Restaurant & Dining",
+                        intro: ["Al Waha Oasis Restaurant dining details and operating hours."],
+                        desc: "Source code for dining.php:"
+                    }
+                ]
+            },
+            faqsphp: {
+                heading: "FAQS.PHP",
+                badge: "PHP",
+                cardTitle: "Frequently Asked Questions",
+                topics: [
+                    {
+                        name: "faqs.php",
+                        title: "faqs.php - FAQs",
+                        intro: ["Frequently asked questions about check-in, check-out, Wi-Fi, and parking."],
+                        desc: "Source code for faqs.php:"
+                    }
+                ]
+            },
+            contactphp: {
+                heading: "CONTACT.PHP",
+                badge: "PHP",
+                cardTitle: "Hotel Contact Details",
+                topics: [
+                    {
+                        name: "contact.php",
+                        title: "contact.php - Contact Details",
+                        intro: ["Hotel address in Al Khobar, phone number, and contact email."],
+                        desc: "Source code for contact.php:"
+                    }
+                ]
             },
             css: {
                 heading: "CSS TUTORIAL",
@@ -1138,17 +1619,13 @@
                         name: "CSS HOME",
                         title: "CSS Tutorial",
                         intro: ["CSS is the language we use to style an HTML document.", "CSS describes how HTML elements should be displayed.", "This tutorial will teach you CSS from basic to advanced."],
-                        desc: "CSS Example:",
-                        highlighted: `<span class="tagname">body</span> {\n  <span class="attr">background-color</span>: <span class="val">lightblue</span>;\n}\n\n<span class="tagname">h1</span> {\n  <span class="attr">color</span>: <span class="val">white</span>;\n  <span class="attr">text-align</span>: <span class="val">center</span>;\n}`,
-                        raw: `<!DOCTYPE html>\n<html>\n<head>\n<style>\nbody {\n  background-color: lightblue;\n}\nh1 {\n  color: white;\n  text-align: center;\n}\n</style>\n</head>\n<body>\n\n<h1>My First CSS Example</h1>\n<p>This is a paragraph.</p>\n\n</body>\n</html>`
+                        desc: "CSS Example:"
                     },
                     {
                         name: "CSS Selectors",
                         title: "CSS Selectors",
                         intro: ["CSS selectors are used to find (or select) the HTML elements you want to style."],
-                        desc: "CSS Element Selector:",
-                        highlighted: `<span class="tagname">p</span> {\n  <span class="attr">text-align</span>: <span class="val">center</span>;\n  <span class="attr">color</span>: <span class="val">red</span>;\n}`,
-                        raw: `<!DOCTYPE html>\n<html>\n<head>\n<style>\np {\n  text-align: center;\n  color: red;\n}\n</style>\n</head>\n<body>\n\n<p>Every paragraph will be affected by the style.</p>\n\n</body>\n</html>`
+                        desc: "CSS Element Selector:"
                     }
                 ]
             },
@@ -1161,9 +1638,7 @@
                         name: "JS HOME",
                         title: "JavaScript Tutorial",
                         intro: ["JavaScript is the world's most popular programming language.", "JavaScript is the programming language of the Web.", "JavaScript is easy to learn."],
-                        desc: "JavaScript Example:",
-                        highlighted: `<span class="tag">&lt;</span><span class="tagname">button</span> <span class="attr">onclick</span>=<span class="val">"document.getElementById('demo').innerHTML = Date()"</span><span class="tag">&gt;</span>\nClick me to display Date and Time.\n<span class="tag">&lt;</span><span class="tagname">/button</span><span class="tag">&gt;</span>`,
-                        raw: `<!DOCTYPE html>\n<html>\n<body>\n\n<h2>My First JavaScript</h2>\n<button type="button" onclick="document.getElementById('demo').innerHTML = Date()">Click me to display Date and Time.</button>\n<p id="demo"></p>\n\n</body>\n</html>`
+                        desc: "JavaScript Example:"
                     }
                 ]
             },
@@ -1176,9 +1651,7 @@
                         name: "SQL HOME",
                         title: "SQL Tutorial",
                         intro: ["SQL is a standard language for storing, manipulating and retrieving data in databases."],
-                        desc: "SQL SELECT Example:",
-                        highlighted: `<span class="kw">SELECT</span> * <span class="kw">FROM</span> Customers;`,
-                        raw: `<div style="font-family: Arial; padding: 20px;"><h3>Result: SELECT * FROM Customers;</h3><table border="1" cellpadding="8" style="border-collapse:collapse; width:100%;"><tr style="background:#04AA6D; color:white;"><th>ID</th><th>Name</th><th>Country</th></tr><tr><td>1</td><td>Alfreds Futterkiste</td><td>Germany</td></tr></table></div>`
+                        desc: "SQL Database & Tables Code:"
                     }
                 ]
             },
@@ -1191,9 +1664,7 @@
                         name: "Python HOME",
                         title: "Python Tutorial",
                         intro: ["Python is a popular programming language.", "Python can be used on a server to create web applications."],
-                        desc: "Python Example:",
-                        highlighted: `<span class="kw">print</span>(<span class="str">"Hello, World!"</span>)`,
-                        raw: `<div style="font-family: monospace; padding: 20px; background: #1e1e1e; color: #00ff00; height: 100%;"><h3>Python Output:</h3><p style="color:white; font-size:18px;">Hello, World!</p></div>`
+                        desc: "Python Example:"
                     }
                 ]
             },
@@ -1206,24 +1677,20 @@
                         name: "Java HOME",
                         title: "Java Tutorial",
                         intro: ["Java is a popular programming language."],
-                        desc: "Java Example:",
-                        highlighted: `<span class="kw">public class</span> Main {\n  <span class="kw">public static void</span> main(String[] args) {\n    System.out.println(<span class="str">"Hello World"</span>);\n  }\n}`,
-                        raw: `<div style="font-family: monospace; padding: 20px; background: #1e1e1e; color: #fff; height: 100%;"><p style="font-size:18px;">Hello World</p></div>`
+                        desc: "Java Example:"
                     }
                 ]
             },
             php: {
                 heading: "PHP TUTORIAL",
                 badge: "PHP",
-                cardTitle: "Learn PHP",
+                cardTitle: "db.php - Connection",
                 topics: [
                     {
-                        name: "PHP HOME",
-                        title: "PHP Tutorial",
-                        intro: ["PHP is a server scripting language, and a powerful tool for making dynamic and interactive Web pages."],
-                        desc: "PHP Example:",
-                        highlighted: `<span class="tag">&lt;?php</span>\n<span class="kw">echo</span> <span class="str">"My first PHP script!"</span>;\n<span class="tag">?&gt;</span>`,
-                        raw: `<!DOCTYPE html><html><body><h1>My first PHP script!</h1></body></html>`
+                        name: "db.php",
+                        title: "PHP Database Connection",
+                        intro: ["Database connection script for hotel_db using MySQLi."],
+                        desc: "PHP Connection Code:"
                     }
                 ]
             },
@@ -1236,9 +1703,7 @@
                         name: "C++ HOME",
                         title: "C++ Tutorial",
                         intro: ["C++ is a popular programming language."],
-                        desc: "C++ Example:",
-                        highlighted: `#include &lt;iostream&gt;\n<span class="kw">using namespace</span> std;\n\n<span class="kw">int</span> main() {\n  cout &lt;&lt; <span class="str">"Hello World!"</span>;\n  <span class="kw">return</span> 0;\n}`,
-                        raw: `<div style="font-family: monospace; padding: 20px; background: #1e1e1e; color: #fff; height: 100%;"><p style="font-size:18px;">Hello World!</p></div>`
+                        desc: "C++ Example:"
                     }
                 ]
             }
@@ -1281,7 +1746,7 @@
             document.getElementById('intro-content').innerHTML = introHtml;
 
             document.getElementById('example-desc').innerText = topic.desc;
-            document.getElementById('code-preview').innerHTML = topic.highlighted;
+            document.getElementById('code-preview').textContent = myLanguageCodes[currentLang] || myLanguageCodes['html'];
         }
 
         function switchLang(lang, el) {
@@ -1322,7 +1787,7 @@
             const topic = langObj.topics[currentTopicIndex];
             document.getElementById('tryit-modal').style.display = 'flex';
             document.getElementById('modal-title').innerText = `${topic.title} - Tryit Editor`;
-            document.getElementById('editor-textarea').value = topic.raw;
+            document.getElementById('editor-textarea').value = myLanguageCodes[currentLang] || myLanguageCodes['html'];
             runCode();
         }
 
@@ -1341,7 +1806,12 @@
 
         function handleSearch() {
             const val = document.getElementById('search-input').value.toLowerCase().trim();
-            if (val.includes('css')) switchLang('css');
+            if (val.includes('index')) switchLang('indexphp');
+            else if (val.includes('room')) switchLang('roomsphp');
+            else if (val.includes('dining')) switchLang('diningphp');
+            else if (val.includes('faq') || val.includes('fag')) switchLang('faqsphp');
+            else if (val.includes('contact')) switchLang('contactphp');
+            else if (val.includes('css')) switchLang('css');
             else if (val.includes('js') || val.includes('javascript')) switchLang('js');
             else if (val.includes('sql')) switchLang('sql');
             else if (val.includes('py')) switchLang('python');

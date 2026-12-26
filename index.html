@@ -1778,10 +1778,23 @@ INSERT INTO customers (CustomerNo, FullName, Email, Room, BookingDate) VALUES
             python: `if 5 > 2:
   print("Five is greater than two!")`,
 
-            java: `public class Main {
-  public static void main(String[] args) {
-    System.out.println("Hello World");
-  }
+            java: `import java.time.LocalDate;
+import javax.swing.Timer;
+
+public class layan extends javax.swing.JFrame {
+
+    public layan() {
+        initComponents();
+        
+        new Timer(500, e -> {
+            if (tt.getText().trim().equalsIgnoreCase(LocalDate.now().getMonth().name())) {
+                msg.setVisible(!msg.isVisible());
+            } else {
+                msg.setVisible(true);
+            }
+        }).start();
+    }
+
 }`,
 
             cpp: `#include <iostream>
@@ -1795,6 +1808,100 @@ int main() {
 
         const wireframeHTML = `
         <div class="wf-grid">
+            <div class="wf-box full-span">
+                <div class="wf-title"><span>1. Home Page Wireframe (index.php) - Detailed Blueprint</span><span>Wireframe</span></div>
+                <div class="flowchart-wrap" style="background-image: linear-gradient(#e5e7eb 1px, transparent 1px), linear-gradient(90deg, #e5e7eb 1px, transparent 1px); background-size: 16px 16px; padding: 16px; border: 1px solid #d1d5db; border-radius: 6px;">
+                    <svg viewBox="0 0 880 560" style="width: 100%; max-width: 850px; height: auto; font-family: 'Source Code Pro', monospace;" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Main Page Frame -->
+                        <rect x="190" y="15" width="490" height="525" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+                        
+                        <!-- Header Box -->
+                        <rect x="210" y="30" width="450" height="65" fill="#d9e6f7" stroke="#6c8ebf" stroke-width="1.2"/>
+                        <rect x="220" y="38" width="46" height="48" fill="#ffffff" stroke="#222222" stroke-width="1.2"/>
+                        <line x1="220" y1="38" x2="266" y2="86" stroke="#222222" stroke-width="1.2"/>
+                        <line x1="266" y1="38" x2="220" y2="86" stroke="#222222" stroke-width="1.2"/>
+                        <text x="272" y="59" font-family="Arial, sans-serif" font-size="11" fill="#000">Hotel</text>
+                        <text x="272" y="72" font-family="Arial, sans-serif" font-size="11" fill="#000">Logo</text>
+                        <text x="435" y="67" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="14" fill="#000">Al Waha Hotel</text>
+
+                        <!-- Navigation Bar -->
+                        <rect x="220" y="112" width="430" height="32" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+                        <line x1="306" y1="112" x2="306" y2="144" stroke="#d79b00" stroke-width="1.2"/>
+                        <line x1="392" y1="112" x2="392" y2="144" stroke="#d79b00" stroke-width="1.2"/>
+                        <line x1="478" y1="112" x2="478" y2="144" stroke="#d79b00" stroke-width="1.2"/>
+                        <line x1="564" y1="112" x2="564" y2="144" stroke="#d79b00" stroke-width="1.2"/>
+                        <text x="263" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#000">Home</text>
+                        <text x="349" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#000">Room</text>
+                        <text x="435" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#000">Dining</text>
+                        <text x="521" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#000">FAQs</text>
+                        <text x="607" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#000">Contact</text>
+
+                        <!-- Hero Image Placeholder -->
+                        <rect x="225" y="162" width="420" height="105" fill="#ffffff" stroke="#222222" stroke-width="1.2"/>
+                        <line x1="225" y1="162" x2="645" y2="267" stroke="#222222" stroke-width="1.2"/>
+                        <line x1="645" y1="162" x2="225" y2="267" stroke="#222222" stroke-width="1.2"/>
+                        <rect x="405" y="192" width="60" height="32" fill="#ffffff"/>
+                        <text x="435" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#000">Image</text>
+                        <text x="435" y="219" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#000">hotel</text>
+
+                        <!-- Welcome Section -->
+                        <text x="435" y="295" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="14" fill="#000">Welcome to Al Waha Hotel</text>
+                        <text x="435" y="314" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#222">Located in the heart of the city, Al Waha Hotel offers world-class accommodations, fine dining, and</text>
+                        <text x="435" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#222">exceptional service tailored to make your stay unforgettable.</text>
+
+                        <!-- Our Services Section -->
+                        <text x="435" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="15" fill="#1e3d59">Our Services</text>
+                        <text x="435" y="405" text-anchor="middle" font-family="'Source Code Pro', monospace" font-size="11" fill="#0000ee" text-decoration="underline">Room Information  , FAQs,  Hotel Contact Details,  Restaurant and Dining</text>
+
+                        <!-- Footer Box -->
+                        <rect x="210" y="445" width="450" height="72" fill="#d9e6f7" stroke="#6c8ebf" stroke-width="1.2"/>
+                        <text x="435" y="472" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#000">Follow Us: Instagram | X (Twitter) | Facebook</text>
+                        <text x="435" y="502" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#000">&#169; 2026 Al Waha Hotel. All Rights Reserved.</text>
+
+                        <!-- Callout 1: Top Left (Header) -->
+                        <rect x="10" y="55" width="150" height="175" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+                        <polygon points="160,115 220,62 160,132" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+                        <line x1="160" y1="116" x2="160" y2="131" stroke="#ffffff" stroke-width="2"/>
+                        <text x="85" y="78" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">Header includes the</text>
+                        <text x="85" y="94" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">hotel logo</text>
+                        <text x="85" y="110" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">(pic1.png) and main</text>
+                        <text x="85" y="126" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">title. The</text>
+                        <text x="85" y="142" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">horizontal</text>
+                        <text x="85" y="158" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">navigation bar</text>
+                        <text x="85" y="174" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">links to all 5</text>
+                        <text x="85" y="190" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">pages for easy user</text>
+                        <text x="85" y="206" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">access.</text>
+
+                        <!-- Callout 2: Bottom Left (Color Scheme & Footer) -->
+                        <rect x="10" y="265" width="150" height="225" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+                        <polygon points="160,390 212,482 160,408" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+                        <line x1="160" y1="391" x2="160" y2="407" stroke="#ffffff" stroke-width="2"/>
+                        <text x="85" y="288" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">Color scheme uses</text>
+                        <text x="85" y="304" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">Dark Blue (#1e3d59)</text>
+                        <text x="85" y="320" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">for trust/luxury,</text>
+                        <text x="85" y="336" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">Orange (#ff6e40) for</text>
+                        <text x="85" y="352" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">highlights, and</text>
+                        <text x="85" y="368" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">Arial font for</text>
+                        <text x="85" y="384" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">readability. Footer</text>
+                        <text x="85" y="400" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">contains social</text>
+                        <text x="85" y="416" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">media links and</text>
+                        <text x="85" y="432" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">copyright.</text>
+
+                        <!-- Callout 3: Bottom Right (Main Container) -->
+                        <rect x="705" y="255" width="165" height="150" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+                        <polygon points="705,345 488,374 705,360" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+                        <line x1="705" y1="346" x2="705" y2="359" stroke="#ffffff" stroke-width="2"/>
+                        <text x="787" y="278" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">Main container</text>
+                        <text x="787" y="294" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">displays a hero</text>
+                        <text x="787" y="310" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">image (hotel.jpg),</text>
+                        <text x="787" y="326" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">welcome text, and</text>
+                        <text x="787" y="342" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">underlined blue</text>
+                        <text x="787" y="358" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">hyperlinks to key</text>
+                        <text x="787" y="374" text-anchor="middle" font-weight="bold" font-size="11" fill="#000">hotel services.</text>
+                    </svg>
+                </div>
+            </div>
+
             <div class="wf-box full-span">
                 <div class="wf-title"><span>Booking Logic Flowchart 1 (rooms.php)</span><span>System Diagram 1</span></div>
                 <div class="flowchart-wrap">
@@ -1919,16 +2026,6 @@ int main() {
             </div>
 
             <div class="wf-box">
-                <div class="wf-title"><span>1. Home Page (index.php)</span><span>Wireframe</span></div>
-                <div class="wf-block header-b">[ Logo: pic1.png ]<br>Al Waha Hotel + Tagline</div>
-                <div class="wf-block nav-b">Home | Rooms & Booking | Dining | FAQs | Contact</div>
-                <div class="wf-block" style="height:75px; display:flex; align-items:center; justify-content:center;">[ Hero Image: hotel.jpg ]</div>
-                <div class="wf-block">Welcome Heading + Intro Paragraph</div>
-                <div class="wf-block">Our Services Quick Links (4 Links)</div>
-                <div class="wf-block header-b">Footer: Social Media Links & Copyright</div>
-            </div>
-
-            <div class="wf-box">
                 <div class="wf-title"><span>2. Rooms & Booking (rooms.php)</span><span>Wireframe</span></div>
                 <div class="wf-block header-b">Header: Rooms & Suites | [ &larr; Back Button ]</div>
                 <div class="wf-row">
@@ -1941,15 +2038,9 @@ int main() {
             </div>
 
             <div class="wf-box">
-                <div class="wf-title"><span>3. Dining & FAQs Pages</span><span>Wireframe</span></div>
+                <div class="wf-title"><span>3. Dining, FAQs & Contact Pages</span><span>Wireframe</span></div>
                 <div class="wf-block header-b">Page Header + [ &larr; Back to Homepage ]</div>
-                <div class="wf-block" style="height:110px; display:flex; align-items:center; justify-content:center;">Content Container:<br>Restaurant Hours (dining.php) OR Q&A List (faqs.php)</div>
-            </div>
-
-            <div class="wf-box">
-                <div class="wf-title"><span>4. Contact Details (contact.php)</span><span>Wireframe</span></div>
-                <div class="wf-block header-b">Contact Header + [ &larr; Back to Homepage ]</div>
-                <div class="wf-block" style="height:110px; display:flex; align-items:center; justify-content:center;">Hotel Contact Card:<br>Address (Al Khobar) | Phone | Email</div>
+                <div class="wf-block" style="height:110px; display:flex; align-items:center; justify-content:center;">Content Container:<br>Restaurant Hours (dining.php) | Q&A (faqs.php) | Contact Info (contact.php)</div>
             </div>
         </div>`;
 
@@ -2133,9 +2224,9 @@ int main() {
                         title: "Al Waha Hotel - Wireframe & Flowcharts",
                         intro: [
                             "Structural blueprint (Wireframe) and Booking Flowcharts showing how guest data is validated, checked for room availability, and saved to the external database.",
-                            "Includes Header, Navigation Bar, Room Cards Grid, Rates Table, and Guest Booking Form."
+                            "Includes detailed annotations for Header (pic1.png), Navigation Bar, Hero Image (hotel.jpg), Our Services links, and Footer."
                         ],
-                        desc: "Booking Logic Flowcharts & Page Layout Wireframes:",
+                        desc: "Home Page Annotated Wireframe, Booking Flowcharts & Page Layouts:",
                         customType: "wireframe"
                     },
                     {
@@ -2222,15 +2313,18 @@ int main() {
                 ]
             },
             java: {
-                heading: "JAVA TUTORIAL",
+                heading: "JAVA SWING",
                 badge: "JV",
-                cardTitle: "Learn Java",
+                cardTitle: "Java Swing Timer (layan)",
                 topics: [
                     {
-                        name: "Java HOME",
-                        title: "Java Tutorial",
-                        intro: ["Java is a popular programming language."],
-                        desc: "Java Example:"
+                        name: "layan() Timer Code",
+                        title: "Java - Swing Timer Month Check",
+                        intro: [
+                            "Places the Swing Timer inside the public layan() constructor directly below initComponents();.",
+                            "Blinks the msg label every 500ms if the text field tt matches the current month name."
+                        ],
+                        desc: "Java Constructor Code (layan.java):"
                     }
                 ]
             },
@@ -2276,7 +2370,7 @@ int main() {
             if (lang === 'python' || lang === 'java' || lang === 'cpp') {
                 return escaped
                     .replace(/("[^"]*")/g, '<span class="hl-str">$1</span>')
-                    .replace(/\b(if|else|print|public|class|static|void|main|String|int|return|using|namespace|std|cout)\b/g, '<span class="hl-kw">$1</span>')
+                    .replace(/\b(import|extends|new|if|else|print|public|class|static|void|main|String|int|return|using|namespace|std|cout|true|false)\b/g, '<span class="hl-kw">$1</span>')
                     .replace(/\b(\d+)\b/g, '<span class="hl-num">$1</span>');
             }
 
@@ -2348,7 +2442,7 @@ int main() {
 
             if (topic.customType === 'wireframe') {
                 document.getElementById('section-main-heading').innerText = "Website Wireframes & Flowcharts";
-                document.getElementById('example-box-title').innerText = "System Flowcharts & Page Blueprints";
+                document.getElementById('example-box-title').innerText = "Home Page Wireframe & System Flowcharts";
                 previewEl.className = "";
                 previewEl.innerHTML = wireframeHTML;
                 tryBtn.style.display = "none";
@@ -2436,7 +2530,7 @@ int main() {
             else if (val.includes('js') || val.includes('javascript')) switchLang('js');
             else if (val.includes('sql')) switchLang('sql');
             else if (val.includes('py')) switchLang('python');
-            else if (val.includes('java')) switchLang('java');
+            else if (val.includes('java') || val.includes('layan')) switchLang('java');
             else if (val.includes('c++')) switchLang('cpp');
             else switchLang('html');
         }

@@ -9,13 +9,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --w3-green: #1B4965;
-            --w3-green-hover: #123449;
-            --w3-dark: #0F2537;
-            --w3-sidebar: #F4F1EA;
-            --w3-light-green: #E8F1F5;
-            --w3-purple: #C59B27;
-            --w3-border: #DCD7CC;
+            --w3-green: #04AA6D;
+            --w3-green-hover: #059862;
+            --w3-dark: #282A35;
+            --w3-sidebar: #E7E9EB;
+            --w3-light-green: #D9EEE1;
+            --w3-purple: #9763F6;
+            --w3-border: #e3e3e3;
         }
 
         * {
@@ -26,8 +26,8 @@
 
         body {
             font-family: 'Source Sans 3', Verdana, sans-serif;
-            color: #1A1A1A;
-            background-color: #FAF9F6;
+            color: #000;
+            background-color: #fff;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
@@ -38,8 +38,7 @@
             justify-content: space-between;
             height: 56px;
             padding: 0 16px;
-            background: #FFFFFF;
-            border-bottom: 1px solid var(--w3-border);
+            background: #fff;
             position: fixed;
             top: 0;
             left: 0;
@@ -79,7 +78,7 @@
             align-items: center;
             padding: 0 14px;
             text-decoration: none;
-            color: #1A1A1A;
+            color: #000;
             font-size: 16px;
             font-weight: 600;
             height: 100%;
@@ -99,13 +98,12 @@
         .search-box input {
             padding: 7px 34px 7px 15px;
             border-radius: 25px;
-            border: 1px solid #C5BFB3;
+            border: 1px solid #ccc;
             font-family: 'Source Sans 3', sans-serif;
             font-size: 15px;
             width: 170px;
             outline: none;
             font-style: italic;
-            background: #FAF9F6;
         }
 
         .search-box input:focus {
@@ -128,7 +126,7 @@
             gap: 14px;
             margin-left: 14px;
             font-size: 17px;
-            color: #0F2537;
+            color: #282A35;
             cursor: pointer;
         }
 
@@ -140,7 +138,7 @@
 
         .header-text-btn {
             text-decoration: none;
-            color: #1A1A1A;
+            color: #000;
             font-size: 15px;
             font-weight: 600;
             padding: 7px 12px;
@@ -149,19 +147,19 @@
         }
 
         .header-text-btn:hover {
-            background-color: #EFECE6;
+            background-color: #f1f1f1;
         }
 
         .btn-app {
             position: relative;
             background: #fff;
-            border: 1px solid #D5CFC2;
+            border: 1px solid #ddd;
             padding: 6px 14px;
             border-radius: 20px;
             font-family: 'Source Sans 3', sans-serif;
             font-size: 14px;
             font-weight: 700;
-            color: #1A1A1A;
+            color: #000;
             cursor: pointer;
         }
 
@@ -169,13 +167,13 @@
             position: absolute;
             top: -8px;
             right: -6px;
-            background: #F4D06F;
-            color: #1A1A1A;
+            background: #FFF4A3;
+            color: #000;
             font-size: 10px;
             font-weight: 900;
             padding: 1px 5px;
             border-radius: 10px;
-            border: 1px solid #D4AC40;
+            border: 1px solid #e6d870;
         }
 
         .btn-courses {
@@ -225,7 +223,7 @@
         }
 
         .sub-navbar a {
-            color: #F4F1EA;
+            color: #f1f1f1;
             text-decoration: none;
             padding: 0 14px;
             height: 100%;
@@ -238,11 +236,11 @@
         }
 
         .sub-navbar a:hover {
-            background-color: #07141E;
+            background-color: #000;
         }
 
         .sub-navbar a.active-lang {
-            background-color: var(--w3-purple);
+            background-color: var(--w3-green);
             color: #fff;
         }
 
@@ -255,7 +253,6 @@
         .left-sidebar {
             width: 225px;
             background-color: var(--w3-sidebar);
-            border-right: 1px solid var(--w3-border);
             position: fixed;
             top: 92px;
             bottom: 0;
@@ -269,14 +266,14 @@
         }
 
         .left-sidebar::-webkit-scrollbar-thumb {
-            background: #C5BFB3;
+            background: #c1c1c1;
         }
 
         .sidebar-heading {
             font-size: 16px;
             font-weight: 700;
             padding: 4px 16px 8px;
-            color: #0F2537;
+            color: #000;
             text-transform: uppercase;
             letter-spacing: 0.3px;
         }
@@ -285,16 +282,16 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 4px 16px;
+            padding: 3px 16px;
             text-decoration: none;
-            color: #1A1A1A;
+            color: #000;
             font-size: 15px;
             line-height: 1.5;
             cursor: pointer;
         }
 
         .left-sidebar a:hover {
-            background-color: #E3DDD1;
+            background-color: #cccccc;
         }
 
         .left-sidebar a.active-topic {
@@ -307,7 +304,7 @@
             margin-left: 225px;
             flex: 1;
             display: flex;
-            background: #FFFFFF;
+            background: #fff;
         }
 
         .tutorial-article {
@@ -328,12 +325,11 @@
             font-size: 42px;
             font-weight: 400;
             line-height: 1.2;
-            color: #0F2537;
         }
 
         .bookmark-icon {
             font-size: 22px;
-            color: var(--w3-purple);
+            color: var(--w3-green);
             cursor: pointer;
         }
 
@@ -347,8 +343,8 @@
 
         .btn-home-outline {
             background-color: #fff;
-            color: #0F2537;
-            border: 1px solid #C5BFB3;
+            color: #000;
+            border: 1px solid #ccc;
             padding: 8px 18px;
             font-family: 'Source Sans 3', sans-serif;
             font-size: 16px;
@@ -358,14 +354,14 @@
         }
 
         .btn-home-outline:hover {
-            background-color: #F4F1EA;
+            background-color: #f1f1f1;
         }
 
         .btn-adventure-mid {
             background-color: #fff;
-            color: #0F2537;
-            border: 1px solid #0F2537;
-            border-bottom: 3px solid #0F2537;
+            color: #000;
+            border: 1px solid #282A35;
+            border-bottom: 3px solid #282A35;
             padding: 7px 22px;
             font-family: 'Source Code Pro', monospace;
             font-size: 13px;
@@ -376,7 +372,7 @@
         }
 
         .btn-adventure-mid:hover {
-            background-color: #F4F1EA;
+            background-color: #f8f9fa;
         }
 
         .w3-nav-btn {
@@ -398,7 +394,7 @@
 
         .split-intro-card {
             display: flex;
-            border: 1px solid var(--w3-border);
+            border: 1px solid #e0e0e0;
             border-radius: 8px;
             overflow: hidden;
             margin-bottom: 18px;
@@ -419,7 +415,7 @@
         }
 
         .html5-badge {
-            background: #C59B27;
+            background: #E44D26;
             color: #fff;
             font-weight: 900;
             font-size: 14px;
@@ -430,14 +426,13 @@
         .intro-left h3 {
             font-size: 24px;
             font-weight: 700;
-            color: #0F2537;
         }
 
         .intro-left p {
             font-size: 16px;
             margin-bottom: 14px;
             line-height: 1.5;
-            color: #2B2B2B;
+            color: #222;
         }
 
         .btn-start-learning {
@@ -459,19 +454,19 @@
 
         .intro-right {
             flex: 1;
-            background-color: #F4F1EA;
+            background-color: #EDF6F9;
             padding: 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            border-left: 1px solid var(--w3-border);
+            border-left: 1px solid #e5eef2;
         }
 
         .adv-text span {
             font-size: 10px;
             font-weight: 700;
-            color: #5C5549;
+            color: #555;
             letter-spacing: 0.5px;
             display: block;
             margin-bottom: 4px;
@@ -481,7 +476,7 @@
             font-size: 22px;
             font-weight: 700;
             margin-bottom: 8px;
-            color: #0F2537;
+            color: #000;
         }
 
         .adv-text p {
@@ -497,7 +492,7 @@
         }
 
         .store-btn {
-            background: #0F2537;
+            background: #000;
             color: #fff;
             font-size: 11px;
             font-weight: 600;
@@ -510,8 +505,8 @@
         .phone-mockup {
             width: 82px;
             height: 148px;
-            background: #1B4965;
-            border: 4px solid #0F2537;
+            background: #88C070;
+            border: 4px solid #1d2a35;
             border-radius: 12px;
             flex-shrink: 0;
             display: flex;
@@ -528,14 +523,14 @@
         }
 
         .phone-screen-path {
-            background: #F4F1EA;
+            background: #E8D5B7;
             height: 60px;
             border-radius: 4px;
-            border: 2px dashed #C59B27;
+            border: 2px dashed #8B7355;
         }
 
         .phone-screen-bot {
-            background: var(--w3-purple);
+            background: var(--w3-green);
             height: 18px;
             border-radius: 4px;
         }
@@ -551,15 +546,15 @@
         .progress-bar-bg {
             flex: 1;
             height: 6px;
-            background: #EAE5DC;
+            background: #e9ecef;
             border-radius: 4px;
             overflow: hidden;
         }
 
         .progress-bar-fill {
-            width: 15%;
+            width: 5%;
             height: 100%;
-            background: var(--w3-purple);
+            background: var(--w3-green);
         }
 
         .track-signin {
@@ -582,12 +577,12 @@
             gap: 6px;
             font-weight: 700;
             font-size: 13px;
-            color: #0F2537;
+            color: #333;
         }
 
         hr.divider {
             border: 0;
-            border-top: 1px solid #EAE5DC;
+            border-top: 1px solid #eee;
             margin: 24px 0;
         }
 
@@ -601,7 +596,6 @@
         .tutorial-article h2 {
             font-size: 32px;
             font-weight: 400;
-            color: #0F2537;
         }
 
         .share-links {
@@ -614,11 +608,11 @@
         }
 
         .share-links span {
-            background: #F4F1EA;
+            background: #f1f1f1;
             padding: 4px 7px;
             border-radius: 3px;
             cursor: pointer;
-            color: #0F2537;
+            color: #000;
         }
 
         .tutorial-article > p {
@@ -629,9 +623,8 @@
 
         .example-wrapper {
             background-color: var(--w3-sidebar);
-            border: 1px solid var(--w3-border);
             padding: 16px 20px 20px;
-            border-radius: 6px;
+            border-radius: 5px;
             margin-bottom: 24px;
         }
 
@@ -639,12 +632,11 @@
             font-size: 24px;
             font-weight: 400;
             margin-bottom: 12px;
-            color: #0F2537;
         }
 
         .code-viewer {
             background-color: #fff;
-            border-left: 4px solid var(--w3-purple);
+            border-left: 4px solid var(--w3-green);
             padding: 12px 16px;
             font-family: 'Source Code Pro', Consolas, Menlo, "courier new", monospace;
             font-size: 15px;
@@ -652,18 +644,18 @@
             margin-bottom: 16px;
             white-space: pre-wrap;
             overflow-x: auto;
-            color: #1A1A1A;
+            color: #000;
         }
 
-        .hl-tag { color: #1B4965; }
-        .hl-tagname { color: #8B2635; }
-        .hl-attr { color: #B85D19; }
-        .hl-str { color: #2E6F40; }
-        .hl-php-tag { color: #8B2635; font-weight: 600; }
-        .hl-kw { color: #1B4965; font-weight: 600; }
-        .hl-var { color: #7A5C12; }
-        .hl-num { color: #9E2A2B; }
-        .hl-comm { color: #6B7280; font-style: italic; }
+        .hl-tag { color: #0000cc; }
+        .hl-tagname { color: #a52a2a; }
+        .hl-attr { color: #ff0000; }
+        .hl-str { color: #0000ff; }
+        .hl-php-tag { color: #ff0000; font-weight: 600; }
+        .hl-kw { color: #0000cc; font-weight: 600; }
+        .hl-var { color: #008080; }
+        .hl-num { color: #b80000; }
+        .hl-comm { color: #008000; font-style: italic; }
 
         .wf-grid {
             display: grid;
@@ -674,7 +666,7 @@
 
         .wf-box {
             background: #fff;
-            border: 2px solid #0F2537;
+            border: 2px solid #282A35;
             border-radius: 6px;
             padding: 14px;
             font-family: 'Source Code Pro', monospace;
@@ -689,9 +681,9 @@
         .wf-title {
             font-weight: 700;
             font-size: 14px;
-            color: #0F2537;
+            color: #1e3d59;
             margin-bottom: 10px;
-            border-bottom: 2px dashed #C5BFB3;
+            border-bottom: 2px dashed #ccc;
             padding-bottom: 6px;
             display: flex;
             justify-content: space-between;
@@ -700,7 +692,7 @@
 
         .wf-block {
             border: 1.5px dashed #666;
-            background: #FAF9F6;
+            background: #f8f9fa;
             padding: 8px;
             margin-bottom: 8px;
             text-align: center;
@@ -708,8 +700,8 @@
             border-radius: 4px;
         }
 
-        .wf-block.header-b { background: #E8F1F5; font-weight: bold; }
-        .wf-block.nav-b { background: #F9F0D9; }
+        .wf-block.header-b { background: #e3e8ee; font-weight: bold; }
+        .wf-block.nav-b { background: #ffe8e0; }
         .wf-row { display: flex; gap: 8px; margin-bottom: 8px; }
         .wf-col { flex: 1; border: 1.5px dashed #888; background: #fff; padding: 10px 6px; text-align: center; border-radius: 4px; }
 
@@ -731,8 +723,8 @@
 
         .sb-card {
             background: #fff;
-            border: 1px solid var(--w3-border);
-            border-top: 4px solid var(--w3-purple);
+            border: 1px solid #ccc;
+            border-top: 4px solid var(--w3-green);
             border-radius: 6px;
             padding: 14px;
             box-shadow: 0 2px 6px rgba(0,0,0,0.05);
@@ -740,7 +732,7 @@
 
         .sb-step {
             display: inline-block;
-            background: #0F2537;
+            background: #282A35;
             color: #fff;
             font-size: 11px;
             font-weight: 700;
@@ -750,8 +742,8 @@
         }
 
         .sb-screen {
-            background: #F4F1EA;
-            border: 1px dashed #B5AC9A;
+            background: #f1f5f9;
+            border: 1px dashed #94a3b8;
             height: 85px;
             border-radius: 4px;
             display: flex;
@@ -761,14 +753,14 @@
             margin-bottom: 10px;
             font-family: 'Source Code Pro', monospace;
             font-size: 12px;
-            color: #0F2537;
+            color: #1e3d59;
             text-align: center;
             padding: 6px;
         }
 
         .sb-card h4 {
             font-size: 16px;
-            color: #0F2537;
+            color: #000;
             margin-bottom: 4px;
         }
 
@@ -805,8 +797,7 @@
 
         .adv-banner-card {
             width: 100%;
-            background: linear-gradient(180deg, #E8F1F5 0%, #D3E4EC 100%);
-            border: 1px solid #C2D7E2;
+            background: linear-gradient(180deg, #96D4D4 0%, #B8E2E2 100%);
             border-radius: 6px;
             padding: 18px 14px;
             text-align: left;
@@ -817,7 +808,7 @@
         .adv-banner-card h4 {
             font-size: 21px;
             font-weight: 900;
-            color: #0F2537;
+            color: #1d2a35;
             line-height: 1.15;
             margin: 10px 0 8px;
             font-family: 'Source Code Pro', monospace;
@@ -825,7 +816,7 @@
 
         .adv-banner-card p {
             font-size: 12px;
-            color: #1B4965;
+            color: #1d2a35;
             margin-bottom: 14px;
             line-height: 1.4;
         }
@@ -846,7 +837,7 @@
             display: flex;
             gap: 8px;
             font-size: 16px;
-            color: #0F2537;
+            color: #282A35;
             margin: 4px 0;
         }
 
@@ -862,18 +853,18 @@
         .dark-promo-card h4 {
             font-size: 16px;
             margin-bottom: 10px;
-            color: #F4D06F;
+            color: #fff;
             font-family: 'Source Code Pro', monospace;
         }
 
         .dark-promo-card p {
             font-size: 13px;
-            color: #E5E7EB;
+            color: #ddd;
             margin-bottom: 15px;
         }
 
         .dark-promo-card button {
-            background-color: var(--w3-purple);
+            background-color: var(--w3-green);
             color: #fff;
             border: none;
             padding: 8px 18px;
@@ -899,7 +890,7 @@
             align-items: center;
             padding: 10px 20px;
             background-color: var(--w3-sidebar);
-            border-bottom: 1px solid var(--w3-border);
+            border-bottom: 1px solid #ccc;
         }
 
         .tryit-left-btns {
@@ -925,7 +916,7 @@
         }
 
         .btn-close {
-            background-color: #8B2635;
+            background-color: #d9534f;
             color: #fff;
             border: none;
             padding: 9px 18px;
@@ -949,16 +940,16 @@
             display: flex;
             flex-direction: column;
             background: #fff;
-            border: 1px solid var(--w3-border);
+            border: 1px solid #ccc;
         }
 
         .pane-header {
-            background: #F4F1EA;
+            background: #f1f1f1;
             padding: 6px 12px;
             font-size: 13px;
             font-weight: 700;
-            color: #0F2537;
-            border-bottom: 1px solid var(--w3-border);
+            color: #555;
+            border-bottom: 1px solid #ddd;
         }
 
         #editor-textarea {
@@ -1001,9 +992,9 @@
         <div class="header-left">
             <a href="#" class="w3-logo" onclick="switchLang('dbphp')" aria-label="W3Schools Home">
                 <svg viewBox="0 0 110 88" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M5.5 11.5L22.5 64H34.5L44.5 31.5L54.5 64H66.5L83.5 11.5H71.2L60.2 47.8L49.5 11.5H39.5L28.8 47.8L17.8 11.5H5.5Z" fill="#1B4965"/>
-                    <path d="M84.5 11.5H104.5V19.2L94.8 29.8C101.2 31.2 105.5 35.8 105.5 42.6C105.5 51.8 98.4 57.5 88.6 57.5C82.4 57.5 77.6 55.2 74.8 51.4L81.6 45.2C83.4 47.5 85.8 48.8 88.6 48.8C92.6 48.8 95.2 46.4 95.2 42.8C95.2 39.1 92.4 36.8 87.8 36.8H84.8V29.8L93.4 20.2H84.5V11.5Z" fill="#C59B27"/>
-                    <text x="53" y="81" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.4" fill="#0F2537">schools</text>
+                    <path d="M5.5 11.5L22.5 64H34.5L44.5 31.5L54.5 64H66.5L83.5 11.5H71.2L60.2 47.8L49.5 11.5H39.5L28.8 47.8L17.8 11.5H5.5Z" fill="#04AA6D"/>
+                    <path d="M84.5 11.5H104.5V19.2L94.8 29.8C101.2 31.2 105.5 35.8 105.5 42.6C105.5 51.8 98.4 57.5 88.6 57.5C82.4 57.5 77.6 55.2 74.8 51.4L81.6 45.2C83.4 47.5 85.8 48.8 88.6 48.8C92.6 48.8 95.2 46.4 95.2 42.8C95.2 39.1 92.4 36.8 87.8 36.8H84.8V29.8L93.4 20.2H84.5V11.5Z" fill="#04AA6D"/>
+                    <text x="53" y="81" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.4" fill="#000000">schools</text>
                 </svg>
             </a>
             <nav class="top-nav-links">
@@ -1141,9 +1132,9 @@
             <aside class="right-sidebar">
                 <div class="adv-banner-card">
                     <svg viewBox="0 0 110 88" style="height: 26px; width: auto;" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M5.5 11.5L22.5 64H34.5L44.5 31.5L54.5 64H66.5L83.5 11.5H71.2L60.2 47.8L49.5 11.5H39.5L28.8 47.8L17.8 11.5H5.5Z" fill="#0F2537"/>
-                        <path d="M84.5 11.5H104.5V19.2L94.8 29.8C101.2 31.2 105.5 35.8 105.5 42.6C105.5 51.8 98.4 57.5 88.6 57.5C82.4 57.5 77.6 55.2 74.8 51.4L81.6 45.2C83.4 47.5 85.8 48.8 88.6 48.8C92.6 48.8 95.2 46.4 95.2 42.8C95.2 39.1 92.4 36.8 87.8 36.8H84.8V29.8L93.4 20.2H84.5V11.5Z" fill="#C59B27"/>
-                        <text x="53" y="81" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.4" fill="#0F2537">schools</text>
+                        <path d="M5.5 11.5L22.5 64H34.5L44.5 31.5L54.5 64H66.5L83.5 11.5H71.2L60.2 47.8L49.5 11.5H39.5L28.8 47.8L17.8 11.5H5.5Z" fill="#1d2a35"/>
+                        <path d="M84.5 11.5H104.5V19.2L94.8 29.8C101.2 31.2 105.5 35.8 105.5 42.6C105.5 51.8 98.4 57.5 88.6 57.5C82.4 57.5 77.6 55.2 74.8 51.4L81.6 45.2C83.4 47.5 85.8 48.8 88.6 48.8C92.6 48.8 95.2 46.4 95.2 42.8C95.2 39.1 92.4 36.8 87.8 36.8H84.8V29.8L93.4 20.2H84.5V11.5Z" fill="#1d2a35"/>
+                        <text x="53" y="81" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.4" fill="#1d2a35">schools</text>
                     </svg>
                     <h4>CODING<br>IS AN<br>ADVENTURE</h4>
                     <p>Five languages, XP, streaks and a fox.</p>
@@ -1171,11 +1162,11 @@
         <div class="tryit-topbar">
             <div class="tryit-left-btns">
                 <svg viewBox="0 0 110 88" style="height: 36px; width: auto;" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M5.5 11.5L22.5 64H34.5L44.5 31.5L54.5 64H66.5L83.5 11.5H71.2L60.2 47.8L49.5 11.5H39.5L28.8 47.8L17.8 11.5H5.5Z" fill="#1B4965"/>
-                    <path d="M84.5 11.5H104.5V19.2L94.8 29.8C101.2 31.2 105.5 35.8 105.5 42.6C105.5 51.8 98.4 57.5 88.6 57.5C82.4 57.5 77.6 55.2 74.8 51.4L81.6 45.2C83.4 47.5 85.8 48.8 88.6 48.8C92.6 48.8 95.2 46.4 95.2 42.8C95.2 39.1 92.4 36.8 87.8 36.8H84.8V29.8L93.4 20.2H84.5V11.5Z" fill="#C59B27"/>
-                    <text x="53" y="81" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.4" fill="#0F2537">schools</text>
+                    <path d="M5.5 11.5L22.5 64H34.5L44.5 31.5L54.5 64H66.5L83.5 11.5H71.2L60.2 47.8L49.5 11.5H39.5L28.8 47.8L17.8 11.5H5.5Z" fill="#04AA6D"/>
+                    <path d="M84.5 11.5H104.5V19.2L94.8 29.8C101.2 31.2 105.5 35.8 105.5 42.6C105.5 51.8 98.4 57.5 88.6 57.5C82.4 57.5 77.6 55.2 74.8 51.4L81.6 45.2C83.4 47.5 85.8 48.8 88.6 48.8C92.6 48.8 95.2 46.4 95.2 42.8C95.2 39.1 92.4 36.8 87.8 36.8H84.8V29.8L93.4 20.2H84.5V11.5Z" fill="#04AA6D"/>
+                    <text x="53" y="81" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.4" fill="#000000">schools</text>
                 </svg>
-                <span id="modal-title" style="background: #0F2537; color: #fff; padding: 4px 12px; border-radius: 4px; font-weight: 600;">Tryit Editor</span>
+                <span id="modal-title" style="background: #282A35; color: #fff; padding: 4px 12px; border-radius: 4px; font-weight: 600;">Tryit Editor</span>
                 <button class="btn-run" onclick="runCode()">Run &#10095;</button>
             </div>
             <button class="btn-close" onclick="closeEditor()">&#10006; Close</button>
@@ -1810,58 +1801,58 @@ int main() {
                     <svg viewBox="0 0 650 560" style="width: 100%; max-width: 600px; height: auto; font-family: Arial, sans-serif;" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F2537"/>
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#000"/>
                             </marker>
                         </defs>
-                        <ellipse cx="300" cy="42" rx="58" ry="30" fill="#E8F1F5" stroke="#1B4965" stroke-width="1.3"/>
-                        <text x="300" y="46" text-anchor="middle" font-size="13" fill="#0F2537">Start</text>
-                        <line x1="300" y1="72" x2="300" y2="95" stroke="#0F2537" stroke-width="1.3" marker-end="url(#arrow1)"/>
+                        <ellipse cx="300" cy="42" rx="58" ry="30" fill="#f5c6cb" stroke="#a94442" stroke-width="1.3"/>
+                        <text x="300" y="46" text-anchor="middle" font-size="13" fill="#000">Start</text>
+                        <line x1="300" y1="72" x2="300" y2="95" stroke="#000" stroke-width="1.3" marker-end="url(#arrow1)"/>
 
-                        <polygon points="240,95 375,95 355,155 220,155" fill="#F9F0D9" stroke="#C59B27" stroke-width="1.3"/>
-                        <text x="298" y="114" text-anchor="middle" font-size="11.5" fill="#0F2537">input costomerNO,</text>
-                        <text x="298" y="129" text-anchor="middle" font-size="11.5" fill="#0F2537">Full Name, Email,</text>
-                        <text x="298" y="144" text-anchor="middle" font-size="11.5" fill="#0F2537">Room, Date</text>
+                        <polygon points="240,95 375,95 355,155 220,155" fill="#f7cfa8" stroke="#b87b44" stroke-width="1.3"/>
+                        <text x="298" y="114" text-anchor="middle" font-size="11.5" fill="#000">input costomerNO,</text>
+                        <text x="298" y="129" text-anchor="middle" font-size="11.5" fill="#000">Full Name, Email,</text>
+                        <text x="298" y="144" text-anchor="middle" font-size="11.5" fill="#000">Room, Date</text>
 
-                        <text x="515" y="102" text-anchor="middle" font-size="12.5" fill="#0F2537">fill the personal</text>
-                        <text x="515" y="120" text-anchor="middle" font-size="12.5" fill="#0F2537">information in the form</text>
-                        <text x="515" y="138" text-anchor="middle" font-size="12.5" fill="#0F2537">that include 4 about the</text>
-                        <text x="515" y="156" text-anchor="middle" font-size="12.5" fill="#0F2537">costomer</text>
+                        <text x="515" y="102" text-anchor="middle" font-size="12.5" fill="#000">fill the personal</text>
+                        <text x="515" y="120" text-anchor="middle" font-size="12.5" fill="#000">information in the form</text>
+                        <text x="515" y="138" text-anchor="middle" font-size="12.5" fill="#000">that include 4 about the</text>
+                        <text x="515" y="156" text-anchor="middle" font-size="12.5" fill="#000">costomer</text>
 
-                        <line x1="300" y1="155" x2="300" y2="182" stroke="#0F2537" stroke-width="1.3" marker-end="url(#arrow1)"/>
+                        <line x1="300" y1="155" x2="300" y2="182" stroke="#000" stroke-width="1.3" marker-end="url(#arrow1)"/>
 
-                        <text x="125" y="210" text-anchor="middle" font-size="12.5" fill="#0F2537">if yes the room will be</text>
-                        <text x="125" y="228" text-anchor="middle" font-size="12.5" fill="#0F2537">booked successfully,</text>
-                        <text x="125" y="246" text-anchor="middle" font-size="12.5" fill="#0F2537">and if no try another</text>
-                        <text x="125" y="264" text-anchor="middle" font-size="12.5" fill="#0F2537">room</text>
+                        <text x="125" y="210" text-anchor="middle" font-size="12.5" fill="#000">if yes the room will be</text>
+                        <text x="125" y="228" text-anchor="middle" font-size="12.5" fill="#000">booked successfully,</text>
+                        <text x="125" y="246" text-anchor="middle" font-size="12.5" fill="#000">and if no try another</text>
+                        <text x="125" y="264" text-anchor="middle" font-size="12.5" fill="#000">room</text>
 
-                        <polygon points="300,182 355,235 300,288 245,235" fill="#F9F0D9" stroke="#C59B27" stroke-width="1.3"/>
-                        <text x="300" y="225" text-anchor="middle" font-size="11.5" fill="#0F2537">is</text>
-                        <text x="300" y="239" text-anchor="middle" font-size="11.5" fill="#0F2537">the room</text>
-                        <text x="300" y="253" text-anchor="middle" font-size="11.5" fill="#0F2537">available?</text>
+                        <polygon points="300,182 355,235 300,288 245,235" fill="#f7cfa8" stroke="#b87b44" stroke-width="1.3"/>
+                        <text x="300" y="225" text-anchor="middle" font-size="11.5" fill="#000">is</text>
+                        <text x="300" y="239" text-anchor="middle" font-size="11.5" fill="#000">the room</text>
+                        <text x="300" y="253" text-anchor="middle" font-size="11.5" fill="#000">available?</text>
 
-                        <polyline points="355,235 410,235 410,125 367,125" fill="none" stroke="#0F2537" stroke-width="1.3" marker-end="url(#arrow1)"/>
+                        <polyline points="355,235 410,235 410,125 367,125" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#arrow1)"/>
 
-                        <text x="285" y="308" text-anchor="middle" font-size="12" fill="#0F2537">Yes</text>
-                        <line x1="300" y1="288" x2="300" y2="322" stroke="#0F2537" stroke-width="1.3" marker-end="url(#arrow1)"/>
+                        <text x="285" y="308" text-anchor="middle" font-size="12" fill="#000">Yes</text>
+                        <line x1="300" y1="288" x2="300" y2="322" stroke="#000" stroke-width="1.3" marker-end="url(#arrow1)"/>
 
-                        <rect x="235" y="322" width="130" height="42" fill="#F9F0D9" stroke="#C59B27" stroke-width="1.3"/>
-                        <text x="300" y="347" text-anchor="middle" font-size="12" fill="#0F2537">Booked The Room</text>
+                        <rect x="235" y="322" width="130" height="42" fill="#f7cfa8" stroke="#b87b44" stroke-width="1.3"/>
+                        <text x="300" y="347" text-anchor="middle" font-size="12" fill="#000">Booked The Room</text>
 
-                        <text x="435" y="335" text-anchor="middle" font-size="12.5" fill="#0F2537">Saved to</text>
-                        <text x="435" y="352" text-anchor="middle" font-size="12.5" fill="#0F2537">extenal</text>
-                        <text x="435" y="369" text-anchor="middle" font-size="12.5" fill="#0F2537">database</text>
+                        <text x="435" y="335" text-anchor="middle" font-size="12.5" fill="#000">Saved to</text>
+                        <text x="435" y="352" text-anchor="middle" font-size="12.5" fill="#000">extenal</text>
+                        <text x="435" y="369" text-anchor="middle" font-size="12.5" fill="#000">database</text>
 
-                        <line x1="300" y1="364" x2="300" y2="395" stroke="#0F2537" stroke-width="1.3" marker-end="url(#arrow1)"/>
+                        <line x1="300" y1="364" x2="300" y2="395" stroke="#000" stroke-width="1.3" marker-end="url(#arrow1)"/>
 
-                        <polygon points="245,395 365,395 345,452 225,452" fill="#F9F0D9" stroke="#C59B27" stroke-width="1.3"/>
-                        <text x="295" y="416" text-anchor="middle" font-size="11.5" fill="#0F2537">print "the room is</text>
-                        <text x="295" y="431" text-anchor="middle" font-size="11.5" fill="#0F2537">booked</text>
-                        <text x="295" y="445" text-anchor="middle" font-size="11.5" fill="#0F2537">successfully"</text>
+                        <polygon points="245,395 365,395 345,452 225,452" fill="#f7cfa8" stroke="#b87b44" stroke-width="1.3"/>
+                        <text x="295" y="416" text-anchor="middle" font-size="11.5" fill="#000">print "the room is</text>
+                        <text x="295" y="431" text-anchor="middle" font-size="11.5" fill="#000">booked</text>
+                        <text x="295" y="445" text-anchor="middle" font-size="11.5" fill="#000">successfully"</text>
 
-                        <line x1="295" y1="452" x2="295" y2="482" stroke="#0F2537" stroke-width="1.3" marker-end="url(#arrow1)"/>
+                        <line x1="295" y1="452" x2="295" y2="482" stroke="#000" stroke-width="1.3" marker-end="url(#arrow1)"/>
 
-                        <ellipse cx="295" cy="512" rx="58" ry="30" fill="#E8F1F5" stroke="#1B4965" stroke-width="1.3"/>
-                        <text x="295" y="516" text-anchor="middle" font-size="13" fill="#0F2537">End</text>
+                        <ellipse cx="295" cy="512" rx="58" ry="30" fill="#f5c6cb" stroke="#a94442" stroke-width="1.3"/>
+                        <text x="295" y="516" text-anchor="middle" font-size="13" fill="#000">End</text>
                     </svg>
                 </div>
             </div>
@@ -1869,60 +1860,60 @@ int main() {
             <div class="wf-box full-span">
                 <div class="wf-title"><span>Booking Process Flowchart 2 (Room Search &amp; Confirmation)</span><span>System Diagram 2</span></div>
                 <div class="flowchart-wrap">
-                    <svg viewBox="0 0 650 580" style="width: 100%; max-width: 600px; height: auto; font-family: Arial, sans-serif; background-image: linear-gradient(#EFECE6 1px, transparent 1px), linear-gradient(90deg, #EFECE6 1px, transparent 1px); background-size: 18px 18px;" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 650 580" style="width: 100%; max-width: 600px; height: auto; font-family: Arial, sans-serif; background-image: linear-gradient(#eef2f6 1px, transparent 1px), linear-gradient(90deg, #eef2f6 1px, transparent 1px); background-size: 18px 18px;" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F2537"/>
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#000"/>
                             </marker>
                         </defs>
 
-                        <ellipse cx="325" cy="30" rx="52" ry="20" fill="#fff" stroke="#0F2537" stroke-width="1.3"/>
-                        <text x="325" y="34" text-anchor="middle" font-size="12" fill="#0F2537">START</text>
-                        <line x1="325" y1="50" x2="325" y2="75" stroke="#0F2537" stroke-width="1.3" marker-end="url(#arrow2)"/>
+                        <ellipse cx="325" cy="30" rx="52" ry="20" fill="#fff" stroke="#000" stroke-width="1.3"/>
+                        <text x="325" y="34" text-anchor="middle" font-size="12" fill="#000">START</text>
+                        <line x1="325" y1="50" x2="325" y2="75" stroke="#000" stroke-width="1.3" marker-end="url(#arrow2)"/>
 
-                        <polygon points="255,75 415,75 395,122 235,122" fill="#fff" stroke="#0F2537" stroke-width="1.3"/>
-                        <text x="325" y="95" text-anchor="middle" font-size="11.5" fill="#0F2537">Input: Enter name, email,</text>
-                        <text x="325" y="111" text-anchor="middle" font-size="11.5" fill="#0F2537">room type, and date</text>
+                        <polygon points="255,75 415,75 395,122 235,122" fill="#fff" stroke="#000" stroke-width="1.3"/>
+                        <text x="325" y="95" text-anchor="middle" font-size="11.5" fill="#000">Input: Enter name, email,</text>
+                        <text x="325" y="111" text-anchor="middle" font-size="11.5" fill="#000">room type, and date</text>
 
-                        <text x="515" y="94" text-anchor="middle" font-size="11.5" fill="#0F2537">enter your personal</text>
-                        <text x="515" y="114" text-anchor="middle" font-size="11.5" fill="#0F2537">information.</text>
+                        <text x="515" y="94" text-anchor="middle" font-size="11.5" fill="#000">enter your personal</text>
+                        <text x="515" y="114" text-anchor="middle" font-size="11.5" fill="#000">information.</text>
 
-                        <line x1="325" y1="122" x2="325" y2="152" stroke="#0F2537" stroke-width="1.3" marker-end="url(#arrow2)"/>
+                        <line x1="325" y1="122" x2="325" y2="152" stroke="#000" stroke-width="1.3" marker-end="url(#arrow2)"/>
 
-                        <rect x="260" y="152" width="130" height="36" fill="#fff" stroke="#0F2537" stroke-width="1.3"/>
-                        <text x="325" y="170" text-anchor="middle" font-size="11.5" fill="#0F2537">search for room</text>
+                        <rect x="260" y="152" width="130" height="36" fill="#fff" stroke="#000" stroke-width="1.3"/>
+                        <text x="325" y="170" text-anchor="middle" font-size="11.5" fill="#000">search for room</text>
 
-                        <line x1="325" y1="188" x2="325" y2="215" stroke="#0F2537" stroke-width="1.3" marker-end="url(#arrow2)"/>
+                        <line x1="325" y1="188" x2="325" y2="215" stroke="#000" stroke-width="1.3" marker-end="url(#arrow2)"/>
 
-                        <polygon points="325,215 375,265 325,315 275,265" fill="#fff" stroke="#0F2537" stroke-width="1.3"/>
-                        <text x="325" y="255" text-anchor="middle" font-size="11" fill="#0F2537">Is</text>
-                        <text x="325" y="269" text-anchor="middle" font-size="11" fill="#0F2537">the room</text>
-                        <text x="325" y="283" text-anchor="middle" font-size="11" fill="#0F2537">available?</text>
+                        <polygon points="325,215 375,265 325,315 275,265" fill="#fff" stroke="#000" stroke-width="1.3"/>
+                        <text x="325" y="255" text-anchor="middle" font-size="11" fill="#000">Is</text>
+                        <text x="325" y="269" text-anchor="middle" font-size="11" fill="#000">the room</text>
+                        <text x="325" y="283" text-anchor="middle" font-size="11" fill="#000">available?</text>
 
-                        <text x="455" y="238" text-anchor="middle" font-size="11.5" fill="#0F2537">Find a room</text>
+                        <text x="455" y="238" text-anchor="middle" font-size="11.5" fill="#000">Find a room</text>
 
-                        <path d="M 275,265 C 130,275 130,105 232,102" fill="none" stroke="#0F2537" stroke-width="1.3" marker-end="url(#arrow2)"/>
-                        <text x="215" y="242" text-anchor="middle" font-size="13" fill="#0F2537">No</text>
+                        <path d="M 275,265 C 130,275 130,105 232,102" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#arrow2)"/>
+                        <text x="215" y="242" text-anchor="middle" font-size="13" fill="#000">No</text>
 
-                        <text x="378" y="335" text-anchor="middle" font-size="13" fill="#0F2537">Yes</text>
-                        <line x1="325" y1="315" x2="325" y2="355" stroke="#0F2537" stroke-width="1.3" marker-end="url(#arrow2)"/>
+                        <text x="378" y="335" text-anchor="middle" font-size="13" fill="#000">Yes</text>
+                        <line x1="325" y1="315" x2="325" y2="355" stroke="#000" stroke-width="1.3" marker-end="url(#arrow2)"/>
 
-                        <rect x="260" y="355" width="130" height="34" fill="#fff" stroke="#0F2537" stroke-width="1.3"/>
-                        <text x="325" y="376" text-anchor="middle" font-size="11.5" fill="#0F2537">Booking the room</text>
+                        <rect x="260" y="355" width="130" height="34" fill="#fff" stroke="#000" stroke-width="1.3"/>
+                        <text x="325" y="376" text-anchor="middle" font-size="11.5" fill="#000">Booking the room</text>
 
-                        <text x="145" y="395" text-anchor="middle" font-size="11.5" fill="#0F2537">The booking has been</text>
-                        <text x="145" y="415" text-anchor="middle" font-size="11.5" fill="#0F2537">accepted.</text>
+                        <text x="145" y="395" text-anchor="middle" font-size="11.5" fill="#000">The booking has been</text>
+                        <text x="145" y="415" text-anchor="middle" font-size="11.5" fill="#000">accepted.</text>
 
-                        <line x1="325" y1="389" x2="325" y2="425" stroke="#0F2537" stroke-width="1.3" marker-end="url(#arrow2)"/>
+                        <line x1="325" y1="389" x2="325" y2="425" stroke="#000" stroke-width="1.3" marker-end="url(#arrow2)"/>
 
-                        <polygon points="225,425 435,425 415,470 205,470" fill="#fff" stroke="#0F2537" stroke-width="1.3"/>
-                        <text x="320" y="445" text-anchor="middle" font-size="11.5" fill="#0F2537">Output: Print "Room booked</text>
-                        <text x="320" y="461" text-anchor="middle" font-size="11.5" fill="#0F2537">successfully" &amp; Show CustomerNo</text>
+                        <polygon points="225,425 435,425 415,470 205,470" fill="#fff" stroke="#000" stroke-width="1.3"/>
+                        <text x="320" y="445" text-anchor="middle" font-size="11.5" fill="#000">Output: Print "Room booked</text>
+                        <text x="320" y="461" text-anchor="middle" font-size="11.5" fill="#000">successfully" &amp; Show CustomerNo</text>
 
-                        <line x1="325" y1="470" x2="325" y2="508" stroke="#0F2537" stroke-width="1.3" marker-end="url(#arrow2)"/>
+                        <line x1="325" y1="470" x2="325" y2="508" stroke="#000" stroke-width="1.3" marker-end="url(#arrow2)"/>
 
-                        <ellipse cx="325" cy="532" rx="48" ry="22" fill="#fff" stroke="#0F2537" stroke-width="1.3"/>
-                        <text x="325" y="536" text-anchor="middle" font-size="12" fill="#0F2537">End</text>
+                        <ellipse cx="325" cy="532" rx="48" ry="22" fill="#fff" stroke="#000" stroke-width="1.3"/>
+                        <text x="325" y="536" text-anchor="middle" font-size="12" fill="#000">End</text>
                     </svg>
                 </div>
             </div>
@@ -1946,7 +1937,7 @@ int main() {
                     <div class="wf-col">[Img]<br>Family<br>950 SAR</div>
                 </div>
                 <div class="wf-block">Rates Table (RoomCode | Category | Price)</div>
-                <div class="wf-block" style="background:#F4F1EA;">Guest Booking Form:<br>[Name] [Email] [Room Select] [Date] -> [Book Now]</div>
+                <div class="wf-block" style="background:#eef2f5;">Guest Booking Form:<br>[Name] [Email] [Room Select] [Date] -> [Book Now]</div>
             </div>
 
             <div class="wf-box">
@@ -1994,7 +1985,7 @@ int main() {
 
             <div class="sb-card">
                 <span class="sb-step">Scene 5: Confirmation</span>
-                <div class="sb-screen" style="background:#E3F1E8; color:#1B4D3E;">Booking Confirmed!<br>Customer ID: C107</div>
+                <div class="sb-screen" style="background:#d4edda; color:#155724;">Booking Confirmed!<br>Customer ID: C107</div>
                 <h4>Instant Customer ID</h4>
                 <p>PHP inserts the record into <code>customers</code> table and displays a confirmation banner with a unique ID.</p>
             </div>

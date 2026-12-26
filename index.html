@@ -1781,16 +1781,15 @@ INSERT INTO customers (CustomerNo, FullName, Email, Room, BookingDate) VALUES
             java: `import java.time.LocalDate;
 import javax.swing.Timer;
 
-public class layan extends javax.swing.JFrame {
+public class NewJFrame1 extends javax.swing.JFrame {
 
-    public layan() {
+    public NewJFrame1() {
         initComponents();
-        
+        // Timer that repeats every 500 milliseconds (half a second)
         new Timer(500, e -> {
+            // Run until the end of the current month (December 2026)
             if (tt.getText().trim().equalsIgnoreCase(LocalDate.now().getMonth().name())) {
                 msg.setVisible(!msg.isVisible());
-            } else {
-                msg.setVisible(true);
             }
         }).start();
     }
@@ -1809,7 +1808,129 @@ int main() {
         const wireframeHTML = `
         <div class="wf-grid">
             <div class="wf-box full-span">
-                <div class="wf-title"><span>1. Home Page Wireframe (index.php) - Detailed Blueprint</span><span>Wireframe</span></div>
+                <div class="wf-title"><span>1. Interactive Page Navigation Wireframe (index.php &harr; rooms.php)</span><span>Interactive Flow</span></div>
+                <div class="flowchart-wrap" style="background: #f9fafb; padding: 16px; border: 1px solid #d1d5db; border-radius: 6px;">
+                    <svg viewBox="0 0 880 480" style="width: 100%; max-width: 850px; height: auto; font-family: Arial, sans-serif;" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="wf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#222"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Frame 1 Title Box -->
+                        <rect x="35" y="15" width="290" height="32" rx="4" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+                        <text x="180" y="36" text-anchor="middle" font-weight="bold" font-size="13" fill="#111">Frame 1: Home Page (index.php)</text>
+
+                        <!-- Frame 1 Browser Window -->
+                        <rect x="35" y="58" width="290" height="335" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+                        <line x1="35" y1="82" x2="325" y2="82" stroke="#333333" stroke-width="1.2"/>
+                        <circle cx="52" cy="70" r="4.5" fill="none" stroke="#333" stroke-width="1.2"/>
+                        <circle cx="66" cy="70" r="4.5" fill="none" stroke="#333" stroke-width="1.2"/>
+                        <circle cx="80" cy="70" r="4.5" fill="none" stroke="#333" stroke-width="1.2"/>
+                        <rect x="98" y="64" width="215" height="12" rx="2" fill="none" stroke="#333" stroke-width="1.2"/>
+
+                        <!-- Frame 1 Inner Container -->
+                        <rect x="47" y="92" width="266" height="290" fill="none" stroke="#333333" stroke-width="1.2"/>
+                        <!-- Header -->
+                        <text x="62" y="122" font-weight="bold" font-size="14" fill="#111">Al Waha Hotel</text>
+                        <rect x="255" y="104" width="46" height="24" fill="#ffffff" stroke="#333" stroke-width="1.2"/>
+                        <text x="278" y="120" text-anchor="middle" font-size="11" fill="#111">Logo</text>
+                        <line x1="47" y1="138" x2="313" y2="138" stroke="#333333" stroke-width="1.2"/>
+
+                        <!-- Nav Bar -->
+                        <text x="72" y="158" font-size="11" fill="#111">Home</text>
+                        <line x1="103" y1="145" x2="103" y2="164" stroke="#333" stroke-width="1.1"/>
+                        <rect x="110" y="144" width="128" height="20" rx="2" fill="#eef2f6" stroke="#333" stroke-width="1.2"/>
+                        <text x="174" y="158" text-anchor="middle" font-weight="bold" font-size="11" fill="#111">[Room Information]</text>
+                        <line x1="245" y1="145" x2="245" y2="164" stroke="#333" stroke-width="1.1"/>
+                        <text x="278" y="158" text-anchor="middle" font-size="11" fill="#111">Contact</text>
+                        <line x1="47" y1="170" x2="313" y2="170" stroke="#333333" stroke-width="1.2"/>
+
+                        <!-- Main Content -->
+                        <text x="65" y="198" font-weight="bold" font-size="11.5" fill="#111">Main Content /</text>
+                        <text x="65" y="214" font-weight="bold" font-size="11.5" fill="#111">Welcome to Al Waha Hotel</text>
+                        <rect x="65" y="232" width="105" height="52" fill="#ffffff" stroke="#333" stroke-width="1.2"/>
+                        <line x1="65" y1="232" x2="170" y2="284" stroke="#333" stroke-width="1.1"/>
+                        <line x1="170" y1="232" x2="65" y2="284" stroke="#333" stroke-width="1.1"/>
+
+                        <!-- Footer -->
+                        <line x1="47" y1="348" x2="313" y2="348" stroke="#333333" stroke-width="1.2"/>
+                        <text x="180" y="369" text-anchor="middle" font-size="12" fill="#111">Footer</text>
+
+                        <!-- Frame 1 Caption -->
+                        <rect x="35" y="406" width="290" height="48" rx="4" fill="#ffffff" stroke="#333333" stroke-width="1.2"/>
+                        <text x="48" y="426" font-size="11.5" fill="#111"><tspan font-weight="bold">Caption:</tspan> User visits Home Page and clicks</text>
+                        <text x="48" y="443" font-size="11.5" fill="#111">Room Information to view rooms.</text>
+
+
+                        <!-- Frame 2 Title Box -->
+                        <rect x="545" y="15" width="300" height="32" rx="4" fill="#ffffff" stroke="#333333" stroke-width="1.3"/>
+                        <text x="695" y="36" text-anchor="middle" font-weight="bold" font-size="13" fill="#111">Frame 2: Room Information Page (rooms.php)</text>
+
+                        <!-- Frame 2 Browser Window -->
+                        <rect x="545" y="58" width="300" height="335" rx="6" fill="#ffffff" stroke="#333333" stroke-width="1.5"/>
+                        <line x1="545" y1="82" x2="845" y2="82" stroke="#333333" stroke-width="1.2"/>
+                        <circle cx="562" cy="70" r="4.5" fill="none" stroke="#333" stroke-width="1.2"/>
+                        <circle cx="576" cy="70" r="4.5" fill="none" stroke="#333" stroke-width="1.2"/>
+                        <circle cx="590" cy="70" r="4.5" fill="none" stroke="#333" stroke-width="1.2"/>
+                        <rect x="608" y="64" width="225" height="12" rx="2" fill="none" stroke="#333" stroke-width="1.2"/>
+
+                        <!-- Frame 2 Inner Container -->
+                        <rect x="557" y="92" width="276" height="290" fill="none" stroke="#333333" stroke-width="1.2"/>
+                        <!-- Header -->
+                        <text x="572" y="122" font-weight="bold" font-size="14" fill="#111">Al Waha Hotel - Rooms</text>
+                        <rect x="775" y="104" width="46" height="24" fill="#ffffff" stroke="#333" stroke-width="1.2"/>
+                        <text x="798" y="120" text-anchor="middle" font-size="11" fill="#111">Logo</text>
+                        <line x1="557" y1="138" x2="833" y2="138" stroke="#333333" stroke-width="1.2"/>
+
+                        <!-- Back Button Bar -->
+                        <rect x="572" y="146" width="165" height="24" rx="2" fill="#eef2f6" stroke="#333" stroke-width="1.2"/>
+                        <text x="654" y="162" text-anchor="middle" font-weight="bold" font-size="11.5" fill="#111">[ &larr; Back to Home Page ]</text>
+                        <line x1="557" y1="178" x2="833" y2="178" stroke="#333333" stroke-width="1.2"/>
+
+                        <!-- Rooms & Booking Content -->
+                        <text x="575" y="206" font-weight="bold" font-size="12" fill="#111">Rooms &amp; Booking Content</text>
+                        <text x="575" y="226" font-size="11.5" fill="#333">Simple room cards and rate table</text>
+                        <text x="575" y="242" font-size="11.5" fill="#333">placeholder</text>
+
+                        <!-- Footer -->
+                        <line x1="557" y1="348" x2="833" y2="348" stroke="#333333" stroke-width="1.2"/>
+                        <text x="695" y="369" text-anchor="middle" font-size="12" fill="#111">Footer</text>
+
+                        <!-- Frame 2 Caption -->
+                        <rect x="545" y="406" width="300" height="48" rx="4" fill="#ffffff" stroke="#333333" stroke-width="1.2"/>
+                        <text x="558" y="426" font-size="11.5" fill="#111"><tspan font-weight="bold">Caption:</tspan> User views rooms/booking details</text>
+                        <text x="558" y="443" font-size="11.5" fill="#111">and can click &ldquo;Back to Home Page&rdquo; to return.</text>
+
+
+                        <!-- Center Callouts & Arrows -->
+                        <!-- Top Callout -->
+                        <rect x="362" y="75" width="152" height="58" rx="3" fill="#ffffff" stroke="#333" stroke-width="1.2"/>
+                        <polygon points="430,133 418,154 445,133" fill="#ffffff" stroke="#333" stroke-width="1.2"/>
+                        <line x1="431" y1="133" x2="444" y2="133" stroke="#ffffff" stroke-width="2"/>
+                        <text x="372" y="94" font-size="10.5" fill="#111">Clicking &ldquo;Room Information&rdquo;</text>
+                        <text x="372" y="108" font-size="10.5" fill="#111">link takes user to Room</text>
+                        <text x="372" y="122" font-size="10.5" fill="#111">Information page</text>
+
+                        <!-- Forward Arrow -->
+                        <line x1="325" y1="158" x2="541" y2="158" stroke="#222" stroke-width="1.6" marker-end="url(#wf-arrow)"/>
+
+                        <!-- Return Arrow -->
+                        <line x1="545" y1="255" x2="329" y2="255" stroke="#222" stroke-width="1.6" marker-end="url(#wf-arrow)"/>
+
+                        <!-- Bottom Callout -->
+                        <rect x="362" y="280" width="152" height="56" rx="3" fill="#ffffff" stroke="#333" stroke-width="1.2"/>
+                        <polygon points="430,280 442,259 448,280" fill="#ffffff" stroke="#333" stroke-width="1.2"/>
+                        <line x1="431" y1="280" x2="447" y2="280" stroke="#ffffff" stroke-width="2"/>
+                        <text x="372" y="298" font-size="10.5" fill="#111">Clicking &ldquo;Back to Home</text>
+                        <text x="372" y="312" font-size="10.5" fill="#111">Page&rdquo; returns user to</text>
+                        <text x="372" y="326" font-size="10.5" fill="#111">the Home Page</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="wf-box full-span">
+                <div class="wf-title"><span>2. Home Page Wireframe (index.php) - Detailed Blueprint</span><span>Wireframe</span></div>
                 <div class="flowchart-wrap" style="background-image: linear-gradient(#e5e7eb 1px, transparent 1px), linear-gradient(90deg, #e5e7eb 1px, transparent 1px); background-size: 16px 16px; padding: 16px; border: 1px solid #d1d5db; border-radius: 6px;">
                     <svg viewBox="0 0 880 560" style="width: 100%; max-width: 850px; height: auto; font-family: 'Source Code Pro', monospace;" xmlns="http://www.w3.org/2000/svg">
                         <!-- Main Page Frame -->
@@ -2026,7 +2147,7 @@ int main() {
             </div>
 
             <div class="wf-box">
-                <div class="wf-title"><span>2. Rooms & Booking (rooms.php)</span><span>Wireframe</span></div>
+                <div class="wf-title"><span>3. Rooms & Booking (rooms.php)</span><span>Wireframe</span></div>
                 <div class="wf-block header-b">Header: Rooms & Suites | [ &larr; Back Button ]</div>
                 <div class="wf-row">
                     <div class="wf-col">[Img]<br>Standard<br>350 SAR</div>
@@ -2038,7 +2159,7 @@ int main() {
             </div>
 
             <div class="wf-box">
-                <div class="wf-title"><span>3. Dining, FAQs & Contact Pages</span><span>Wireframe</span></div>
+                <div class="wf-title"><span>4. Dining, FAQs & Contact Pages</span><span>Wireframe</span></div>
                 <div class="wf-block header-b">Page Header + [ &larr; Back to Homepage ]</div>
                 <div class="wf-block" style="height:110px; display:flex; align-items:center; justify-content:center;">Content Container:<br>Restaurant Hours (dining.php) | Q&A (faqs.php) | Contact Info (contact.php)</div>
             </div>
@@ -2223,10 +2344,10 @@ int main() {
                         name: "Wireframe & Flowcharts",
                         title: "Al Waha Hotel - Wireframe & Flowcharts",
                         intro: [
-                            "Structural blueprint (Wireframe) and Booking Flowcharts showing how guest data is validated, checked for room availability, and saved to the external database.",
-                            "Includes detailed annotations for Header (pic1.png), Navigation Bar, Hero Image (hotel.jpg), Our Services links, and Footer."
+                            "Structural blueprint (Wireframe) and Booking Flowcharts showing interactive navigation between index.php and rooms.php, plus database validation.",
+                            "Includes annotated blueprints for Header (pic1.png), Navigation Bar, Hero Image (hotel.jpg), Our Services links, and Footer."
                         ],
-                        desc: "Home Page Annotated Wireframe, Booking Flowcharts & Page Layouts:",
+                        desc: "Interactive Navigation Wireframe, Annotated Blueprints & System Flowcharts:",
                         customType: "wireframe"
                     },
                     {
@@ -2315,16 +2436,16 @@ int main() {
             java: {
                 heading: "JAVA SWING",
                 badge: "JV",
-                cardTitle: "Java Swing Timer (layan)",
+                cardTitle: "Java Swing Timer (NewJFrame1)",
                 topics: [
                     {
-                        name: "layan() Timer Code",
+                        name: "NewJFrame1() Timer",
                         title: "Java - Swing Timer Month Check",
                         intro: [
-                            "Places the Swing Timer inside the public layan() constructor directly below initComponents();.",
-                            "Blinks the msg label every 500ms if the text field tt matches the current month name."
+                            "Places the Swing Timer inside the public NewJFrame1() constructor directly below initComponents();.",
+                            "Repeats every 500 milliseconds (half a second) and toggles msg visibility when tt matches the current month."
                         ],
-                        desc: "Java Constructor Code (layan.java):"
+                        desc: "Java Constructor Code (NewJFrame1.java):"
                     }
                 ]
             },
@@ -2369,6 +2490,7 @@ int main() {
 
             if (lang === 'python' || lang === 'java' || lang === 'cpp') {
                 return escaped
+                    .replace(/(\/\/[^\n]*)/g, '<span class="hl-comm">$1</span>')
                     .replace(/("[^"]*")/g, '<span class="hl-str">$1</span>')
                     .replace(/\b(import|extends|new|if|else|print|public|class|static|void|main|String|int|return|using|namespace|std|cout|true|false)\b/g, '<span class="hl-kw">$1</span>')
                     .replace(/\b(\d+)\b/g, '<span class="hl-num">$1</span>');
@@ -2442,7 +2564,7 @@ int main() {
 
             if (topic.customType === 'wireframe') {
                 document.getElementById('section-main-heading').innerText = "Website Wireframes & Flowcharts";
-                document.getElementById('example-box-title').innerText = "Home Page Wireframe & System Flowcharts";
+                document.getElementById('example-box-title').innerText = "Interactive Navigation, Home Page Wireframe & System Flowcharts";
                 previewEl.className = "";
                 previewEl.innerHTML = wireframeHTML;
                 tryBtn.style.display = "none";
@@ -2530,7 +2652,7 @@ int main() {
             else if (val.includes('js') || val.includes('javascript')) switchLang('js');
             else if (val.includes('sql')) switchLang('sql');
             else if (val.includes('py')) switchLang('python');
-            else if (val.includes('java') || val.includes('layan')) switchLang('java');
+            else if (val.includes('java') || val.includes('jframe')) switchLang('java');
             else if (val.includes('c++')) switchLang('cpp');
             else switchLang('html');
         }

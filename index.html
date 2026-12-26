@@ -1781,20 +1781,21 @@ INSERT INTO customers (CustomerNo, FullName, Email, Room, BookingDate) VALUES
             java: `import java.time.LocalDate;
 import javax.swing.Timer;
 
-public class NewJFrame1 extends javax.swing.JFrame {
-
-    public NewJFrame1() {
+    /**
+     * Creates new form NewJFrame
+     */
+    public NewJFrame() {
         initComponents();
+
         // Timer that repeats every 500 milliseconds (half a second)
         new Timer(500, e -> {
             // Run until the end of the current month (December 2026)
             if (tt.getText().trim().equalsIgnoreCase(LocalDate.now().getMonth().name())) {
                 msg.setVisible(!msg.isVisible());
             }
-        }).start();
-    }
 
-}`,
+        }).start();
+    }`,
 
             cpp: `#include <iostream>
 using namespace std;
@@ -2436,16 +2437,16 @@ int main() {
             java: {
                 heading: "JAVA SWING",
                 badge: "JV",
-                cardTitle: "Java Swing Timer (NewJFrame1)",
+                cardTitle: "Java Swing Timer (NewJFrame)",
                 topics: [
                     {
-                        name: "NewJFrame1() Timer",
+                        name: "NewJFrame() Timer",
                         title: "Java - Swing Timer Month Check",
                         intro: [
-                            "Places the Swing Timer inside the public NewJFrame1() constructor directly below initComponents();.",
+                            "Places the Swing Timer inside the public NewJFrame() constructor directly below initComponents();.",
                             "Repeats every 500 milliseconds (half a second) and toggles msg visibility when tt matches the current month."
                         ],
-                        desc: "Java Constructor Code (NewJFrame1.java):"
+                        desc: "Java Constructor Code (NewJFrame.java):"
                     }
                 ]
             },
@@ -2490,7 +2491,7 @@ int main() {
 
             if (lang === 'python' || lang === 'java' || lang === 'cpp') {
                 return escaped
-                    .replace(/(\/\/[^\n]*)/g, '<span class="hl-comm">$1</span>')
+                    .replace(/(\/\*[\s\S]*?\*\/|\/\/[^\n]*)/g, '<span class="hl-comm">$1</span>')
                     .replace(/("[^"]*")/g, '<span class="hl-str">$1</span>')
                     .replace(/\b(import|extends|new|if|else|print|public|class|static|void|main|String|int|return|using|namespace|std|cout|true|false)\b/g, '<span class="hl-kw">$1</span>')
                     .replace(/\b(\d+)\b/g, '<span class="hl-num">$1</span>');
